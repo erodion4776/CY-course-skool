@@ -245,3 +245,23 @@ h2,.course-card h3,.ecosystem-card h3,.category-tile h3,
   font-weight:600;
   color:#d0d0d8;
 }
+
+
+/* Larger, clearer text across the academy */
+:root{font-size:17px}
+body{font-size:17px}
+p{font-size:16px;line-height:1.85;font-weight:600;color:#d5d5dd}
+.hero-copy{font-size:19px;line-height:1.9;max-width:650px}
+.section-sub,.masterclass-copy>p,.founder-section p,.creator-future p,.community-section p,.intro-video-section p{font-size:16px;line-height:1.9}
+.ecosystem-card p,.category-tile small,.course-card p,.product-body p,.faq-section details p{font-size:14px;line-height:1.8}
+.ecosystem-card h3,.category-tile h3,.course-card h3,.product-body h3{font-size:22px}
+.topbar nav{font-size:15px}
+.nav-cta,.primary-btn,.outline-btn,.text-btn{font-size:15px}
+.ai-tools-heading .section-sub{font-size:15px}
+@media(max-width:650px){
+  body{font-size:17px}
+  .hero-copy{font-size:18px;line-height:1.85}
+  .section-sub,.masterclass-copy>p,.founder-section p,.creator-future p,.community-section p,.intro-video-section p{font-size:16px}
+  .ecosystem-card p,.category-tile small,.course-card p,.product-body p,.faq-section details p{font-size:15px}
+  .ecosystem-card h3,.category-tile h3,.course-card h3,.product-body h3{font-size:22px}
+}
