@@ -902,3 +902,57 @@ footer{color:#d2d9e3}
     scroll-behavior:auto;
   }
 }
+
+
+/* Continuous AI tools logo marquee */
+.academy-home .academy-tool-track{
+  overflow:hidden;
+  scroll-snap-type:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+}
+.academy-home .academy-tool-marquee{
+  display:flex;
+  width:max-content;
+  animation:academy-tools-marquee 28s linear infinite;
+  will-change:transform;
+}
+.academy-home .academy-tool-row{
+  display:flex;
+  flex:0 0 auto;
+  gap:14px;
+  width:max-content;
+  padding:0 7px;
+}
+.academy-home .academy-tool-chip{
+  flex:0 0 150px;
+  min-width:150px;
+  justify-content:flex-start;
+  scroll-snap-align:none;
+}
+.academy-home .academy-tool-track:hover .academy-tool-marquee,
+.academy-home .academy-tool-track:focus-within .academy-tool-marquee{
+  animation-play-state:paused;
+}
+@keyframes academy-tools-marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(max-width:760px){
+  .academy-home .academy-tool-track{
+    overflow:hidden;
+    touch-action:pan-y;
+  }
+  .academy-home .academy-tool-chip{
+    flex-basis:142px;
+    min-width:142px;
+    padding:14px 17px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .academy-home .academy-tool-marquee{
+    animation:none!important;
+    transform:none;
+  }
+  .academy-home .academy-tool-row[aria-hidden="true"]{display:none}
+}
