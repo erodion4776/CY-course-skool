@@ -229,3 +229,19 @@
 @keyframes ai-tools-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:650px){.ai-tools-showcase{padding:52px 0 42px}.ai-tools-track{gap:10px;padding:0 6vw}.ai-tools-repeat{gap:10px}.ai-tool-logo{min-width:140px;height:66px;padding:0 14px}.ai-tool-logo b{font-size:12px}.tool-symbol{width:25px;height:25px;font-size:20px}.tool-brand-image{width:26px;height:26px;flex-basis:26px}.firefly-brand-image{width:28px;height:28px;flex-basis:28px}.ai-tools-caption{gap:8px;font-size:7px;letter-spacing:1.3px}}
 @media(prefers-reduced-motion:reduce){.ai-tools-track{animation:none!important;transform:none!important}.ai-tool-logo{transition:none}}
+
+
+/* Stronger, high-contrast editorial typography */
+p{font-weight:500;color:#c2c2cc}
+.hero h1,.simple-page h1,.auth-aside h1,.portal-heading h1,.admin-heading h1,
+h2,.course-card h3,.ecosystem-card h3,.category-tile h3,
+.coming-soon-block h3,.product-body h3,.faq-section summary,
+.masterclass-copy h2,.founder-section h2,.creator-future h2,
+.community-section h2,.intro-video-section h2{
+  font-weight:700;
+}
+.hero-copy,.masterclass-copy>p,.founder-section p,.creator-future p,
+.community-section p,.intro-video-section p,.section-sub{
+  font-weight:600;
+  color:#d0d0d8;
+}
