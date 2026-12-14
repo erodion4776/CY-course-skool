@@ -129,3 +129,20 @@
 .creator-toggle{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px;margin:20px 0;border:1px solid var(--line);background:#0d0f17;border-radius:5px}
 .creator-toggle>div{display:grid;gap:6px}.creator-toggle strong{font-size:12px}.creator-toggle small{font-size:10px;color:#999}
 @media(max-width:650px){.product-admin-form{padding:12px}.creator-toggle{align-items:flex-start;flex-direction:column}}
+
+.intro-video-section{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:75px 0;border-bottom:1px solid var(--line)}
+.intro-video-section h2{font-size:clamp(30px,4vw,46px)}
+.intro-video-section p{color:var(--muted);font-size:13px;line-height:1.8;max-width:500px}
+.intro-video-placeholder{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;border:1px solid var(--line);border-radius:7px;background:radial-gradient(circle at center,rgba(120,83,178,.22),transparent 60%),#11131b;color:var(--lime)}
+.intro-video-placeholder strong{font:500 17px 'Space Grotesk';color:#eee}
+.intro-video-placeholder span{font-size:10px;color:#888}
+.creative-gallery{padding:75px 0;border-bottom:1px solid var(--line)}
+.gallery-empty{min-height:180px;margin-top:25px;border:1px dashed #41424c;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--lime);background:rgba(255,255,255,.015)}
+.gallery-empty strong{font:500 17px 'Space Grotesk';color:#eee}
+.gallery-empty span{font-size:10px;color:#888;text-align:center;padding:0 15px}
+.free-community-note{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:65px 0;border-bottom:1px solid var(--line)}
+.free-community-note h2{font-size:clamp(28px,4vw,42px)}
+.free-community-note p{max-width:600px;color:var(--muted);font-size:13px;line-height:1.8}
+.community-coming{padding:22px 28px;border:1px solid rgba(180,243,106,.3);color:#aaa;font-size:9px;letter-spacing:1.7px;line-height:2;white-space:nowrap;text-align:center}
+.community-coming b{color:var(--lime);font-size:12px}
+@media(max-width:650px){.intro-video-section{grid-template-columns:1fr;padding:55px 0;gap:20px}.intro-video-placeholder{min-height:190px}.creative-gallery{padding:55px 0}.free-community-note{align-items:flex-start;flex-direction:column;padding:55px 0}}
