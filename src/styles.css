@@ -1151,3 +1151,148 @@ footer .footer-links a:hover{color:var(--academy-gold)}
  .academy-courses .academy-swipe-hint,
  .academy-store .academy-swipe-hint{display:none}
 }
+
+
+/* Mobile edge-to-edge layout and overflow correction */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #080e1a;
+}
+html { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; color: #f7f8fb; }
+#root { width: 100%; min-width: 0; max-width: 100%; overflow-x: clip; }
+.site-shell { min-width: 0; }
+.site-shell > * { min-width: 0; }
+.site-shell main,
+.site-shell footer,
+.site-shell header { min-width: 0; }
+.site-shell :where(section, article, aside, div, p, h1, h2, h3, li, label, button, a) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.academy-home {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #080e1a;
+  overflow-x: clip;
+}
+.academy-home > section { width: 100%; max-width: 100%; min-width: 0; }
+.academy-home .academy-hero-glow { max-width: 100%; }
+
+/* Keep the tool rail and course-track selector genuinely swipeable */
+.academy-home .academy-tool-track,
+.academy-home .academy-track-tabs {
+  position: relative;
+  width: calc(100% + 40px);
+  max-width: none;
+  margin-left: -20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-padding-left: 20px;
+  scroll-padding-right: 20px;
+  touch-action: pan-x;
+  mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+}
+.academy-home .academy-tool-track::-webkit-scrollbar,
+.academy-home .academy-track-tabs::-webkit-scrollbar { display: none; }
+.academy-home .academy-tool-marquee {
+  display: flex;
+  width: max-content;
+  min-width: max-content;
+  animation: none !important;
+  transform: none !important;
+}
+.academy-home .academy-tool-row {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: max-content;
+}
+.academy-home .academy-track-tabs {
+  display: flex !important;
+  gap: 10px;
+  padding-top: 6px;
+  padding-bottom: 16px;
+}
+.academy-home .academy-track-tabs button {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 190px;
+  max-width: 78vw;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.academy-home .academy-tool-chip { flex: 0 0 142px; min-width: 142px; }
+
+/* Mobile homepage is full-bleed; its content keeps a consistent 20px gutter */
+@media (max-width: 760px) {
+  .site-shell {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .academy-home {
+    width: calc(100% + 40px);
+    max-width: none;
+    margin-left: -20px;
+    margin-right: -20px;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .academy-home > section {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .academy-home .academy-tool-track,
+  .academy-home .academy-track-tabs {
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .academy-home .academy-tool-track { overflow-x: auto !important; }
+  .academy-home .academy-tool-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+  .academy-home .academy-track-tabs {
+    display: flex !important;
+    overflow-x: auto !important;
+  }
+  .academy-home .academy-track-tabs button {
+    flex: 0 0 78%;
+    min-width: 190px;
+    max-width: 78%;
+  }
+  .academy-home .academy-hero-glow {
+    right: -235px;
+    max-width: none;
+    pointer-events: none;
+  }
+  .academy-home .academy-pillars > div,
+  .academy-home .academy-benefits > span,
+  .academy-home .academy-advisory-grid > div { min-width: 0; }
+  .academy-home .academy-benefits span,
+  .academy-home .academy-pillars span,
+  .academy-home .academy-advisory-grid p { overflow-wrap: anywhere; }
+  .academy-home .academy-course-track,
+  .academy-home .academy-store-track {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
