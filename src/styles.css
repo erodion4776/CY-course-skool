@@ -122,3 +122,10 @@
 .compact-empty{padding:25px}
 @media(max-width:900px){.ecosystem-grid{grid-template-columns:repeat(2,1fr)}.masterclass-section{grid-template-columns:1fr}.masterclass-art{min-height:340px}.creator-future{grid-template-columns:1fr}.approval-lock{max-width:440px}.product-grid{grid-template-columns:repeat(2,1fr)}.consult-page{grid-template-columns:1fr 390px;gap:5%}}
 @media(max-width:650px){.ecosystem-section,.masterclass-section,.store-preview,.founder-section,.creator-future,.community-section,.faq-section{padding:60px 0}.ecosystem-grid,.category-grid,.coming-list,.product-grid{grid-template-columns:1fr}.ecosystem-card{min-height:220px}.masterclass-art{min-height:300px}.founder-section,.community-section{grid-template-columns:1fr;gap:25px}.founder-monogram{height:160px;font-size:75px}.community-mark{height:140px}.coming-list>div{gap:8px}.coming-list b{font-size:10px}.coming-list em{font-size:8px}.store-hero{padding:50px 0}.store-hero h1,.consult-page h1{letter-spacing:-2px}.store-trust{gap:13px}.store-catalogue{padding:45px 0}.product-grid{gap:13px}.consult-page{grid-template-columns:1fr;padding:45px 0 70px;gap:30px}.consult-form{padding:20px}.purchased-list article{align-items:flex-start;flex-wrap:wrap}.purchased-list article>span{width:100%;padding-left:37px}}
+
+.product-admin-form{padding:20px;margin:22px 0;border:1px solid var(--line);background:#0d0f17;border-radius:6px}
+.product-admin-form label{display:grid;gap:8px;margin:9px 0;color:#c8c8d0;font-size:11px}
+.product-admin-form input,.product-admin-form select,.product-admin-form textarea{width:100%;padding:12px;background:#0b0d14;border:1px solid #30313e;border-radius:4px;color:#f5f5f7}
+.creator-toggle{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px;margin:20px 0;border:1px solid var(--line);background:#0d0f17;border-radius:5px}
+.creator-toggle>div{display:grid;gap:6px}.creator-toggle strong{font-size:12px}.creator-toggle small{font-size:10px;color:#999}
+@media(max-width:650px){.product-admin-form{padding:12px}.creator-toggle{align-items:flex-start;flex-direction:column}}
