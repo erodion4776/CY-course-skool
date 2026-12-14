@@ -366,3 +366,106 @@ p{font-size:16px;line-height:1.85;font-weight:600;color:#d5d5dd}
     line-height:1.7;
   }
 }
+
+
+/* CYAZOR reference theme: midnight navy, warm gold and elegant serif headings */
+:root{
+  --lime:#e8bf75;
+  --muted:#c5ccd7;
+  --line:rgba(226,194,137,.24);
+  color:#f7f8fb;
+  background:#10213a;
+  font-family:'DM Sans',Arial,sans-serif;
+}
+body{
+  color:#f7f8fb;
+  background:linear-gradient(115deg,#10213a 0%,#172b46 52%,#34465d 100%);
+}
+.site-shell{max-width:1500px}
+.topbar{
+  background:#10213a;
+  border-bottom:1px solid rgba(226,194,137,.2);
+}
+.brand,.brand b{color:#f7f8fb}
+.brand-mark{border-color:#e8bf75;color:#e8bf75}
+.topbar nav{color:#f0f1f5}
+.nav-link{color:#f0f1f5}
+.nav-cta,.primary-btn,.full-btn{
+  background:#e8bf75;
+  color:#14233a;
+  border-radius:8px;
+  font-weight:800;
+}
+.nav-cta:hover,.primary-btn:hover{background:#f1d397}
+.hero{
+  background:linear-gradient(115deg,#10213a 0%,#1a304d 54%,#34465d 100%);
+}
+.hero h1,.simple-page h1,.auth-aside h1,.portal-heading h1,.admin-heading h1,h2,
+.course-card h3,.empty-catalogue h3,.feature-strip h3,.auth-card h2{
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:700;
+  letter-spacing:-.7px;
+}
+.hero h1{
+  color:#fff;
+  font-size:clamp(48px,7vw,76px);
+  line-height:1.06;
+  letter-spacing:-1.5px;
+}
+.hero h1 span,.auth-aside h1 em{color:#e8bf75}
+.eyebrow,.section-kicker{color:#e8bf75}
+.pulse{background:#e8bf75;box-shadow:0 0 14px rgba(232,191,117,.55)}
+.hero-copy,.section-sub,.intro p,.empty-catalogue p,.feature-strip p,
+.simple-page p,.auth-aside>p,.course-card p,.detail-description,
+.portal-heading p,.admin-heading p{
+  color:#e0e5ed;
+}
+.hero-copy{font-size:18px;line-height:1.8}
+.hero-stats strong{color:#e8bf75;font-family:Georgia,'Times New Roman',serif;font-weight:700}
+.hero-stats span{color:#fff;font-size:15px;font-weight:700}
+.hero-foot{color:#e0e5ed;border-color:rgba(232,191,117,.28);font-weight:700}
+.text-btn{color:#fff}
+.course-card,.auth-card,.enrol-card,.admin-panel,.portal-stats>div,.admin-stats>div,
+.admin-panel,.module-card,.ecosystem-card,.empty-catalogue{
+  background:rgba(13,29,50,.72);
+  border-color:rgba(232,191,117,.28);
+}
+.course-card:hover{border-color:#e8bf75}
+.course-art,.detail-art{
+  background:radial-gradient(circle at 70% 35%,rgba(232,191,117,.2),transparent 42%),linear-gradient(135deg,#243b58,#12233b);
+  color:#e8bf75;
+}
+.course-card-foot strong,.feature-strip svg,.intro-points svg,.included svg,
+.detail-facts svg,.secure-note svg,.auth-note svg,.success-note,.enrolled-label,
+.admin-secure,.portal-stats svg,.admin-stats svg{color:#e8bf75}
+.course-card-foot,.admin-panel,.module-card,.lesson-row,footer{border-color:rgba(232,191,117,.22)}
+.primary-btn,.nav-cta{box-shadow:0 3px 12px rgba(0,0,0,.14)}
+.outline-btn{
+  color:#fff;
+  border-color:rgba(232,191,117,.65);
+}
+.outline-btn:hover{border-color:#e8bf75;color:#e8bf75}
+.auth-card input,.course-form input,.course-form textarea,.course-form select,
+.table-wrap select,.search-box input{
+  background:#0d1c30;
+  border-color:rgba(232,191,117,.3);
+  color:#fff;
+}
+.auth-card input:focus,.course-form input:focus{border-color:#e8bf75}
+.notice{background:rgba(232,191,117,.1);border-color:rgba(232,191,117,.35);color:#f5dcae}
+.auth-switch a,.footer-brand{color:#e8bf75}
+.admin-sidebar button.active,.admin-sidebar button:hover{
+  background:rgba(232,191,117,.12);
+  color:#f2d39b;
+  border-color:rgba(232,191,117,.35);
+}
+.status-pill{background:rgba(232,191,117,.15);color:#f2d39b}
+footer{color:#d2d9e3}
+@media(max-width:650px){
+  .hero{background:linear-gradient(115deg,#10213a 0%,#1a304d 54%,#34465d 100%)}
+  .hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,11vw,58px);line-height:1.08;letter-spacing:-1px}
+  .hero-copy{font-size:17px;line-height:1.8}
+  .topbar nav{background:#10213a}
+  .hero-stats strong{font-family:Georgia,'Times New Roman',serif;color:#e8bf75}
+  .hero-stats span{color:#fff}
+}
