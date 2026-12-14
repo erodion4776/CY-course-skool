@@ -524,3 +524,37 @@ footer{color:#d2d9e3}
       linear-gradient(135deg,#10213a 0%,#1a304b 55%,#263b55 100%);
   }
 }
+
+
+/* Bring the upcoming-courses panel fully into the navy and gold theme */
+.coming-soon-block{
+  background:linear-gradient(120deg,#10213a 0%,#1a304b 58%,#263b55 100%);
+  border:1px solid rgba(232,191,117,.35);
+  box-shadow:0 16px 42px rgba(4,15,29,.16);
+}
+.coming-soon-block h3{
+  color:#e8bf75;
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(25px,3vw,32px);
+  font-weight:700;
+}
+.coming-soon-block .section-kicker,
+.coming-soon-block .eyebrow{color:#e8bf75}
+.coming-soon-block p{color:#e0e5ed;font-weight:600}
+.coming-list>div{
+  border-top:1px solid rgba(232,191,117,.25);
+  color:#f7f8fb;
+  background:transparent;
+}
+.coming-list>div>span{color:#e8bf75;font-weight:800}
+.coming-list b{color:#fff;font-size:15px;font-weight:700}
+.coming-list em{color:#e8bf75;font-size:12px;font-weight:700}
+@media(max-width:650px){
+  .coming-soon-block{
+    padding:22px;
+    background:linear-gradient(120deg,#10213a 0%,#1a304b 58%,#263b55 100%);
+  }
+  .coming-list{grid-template-columns:1fr}
+  .coming-list b{font-size:15px}
+  .coming-list em{font-size:12px}
+}
