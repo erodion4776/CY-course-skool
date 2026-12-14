@@ -1328,3 +1328,27 @@ body { margin: 0; color: #f7f8fb; }
     overscroll-behavior-y: auto;
   }
 }
+
+
+/* Keep the learning-path section vertically swipeable on mobile */
+@media (max-width: 760px) {
+  .academy-home .academy-courses {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    touch-action: pan-y !important;
+  }
+  .academy-home .academy-courses .academy-section-head,
+  .academy-home .academy-courses .academy-track-tabs {
+    touch-action: pan-y !important;
+  }
+  .academy-home .academy-courses .academy-course-track {
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    touch-action: pan-x pan-y !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .academy-home .academy-courses .academy-course-card {
+    touch-action: pan-y;
+  }
+}
