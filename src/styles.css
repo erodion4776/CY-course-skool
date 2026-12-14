@@ -265,3 +265,55 @@ p{font-size:16px;line-height:1.85;font-weight:600;color:#d5d5dd}
   .ecosystem-card p,.category-tile small,.course-card p,.product-body p,.faq-section details p{font-size:15px}
   .ecosystem-card h3,.category-tile h3,.course-card h3,.product-body h3{font-size:22px}
 }
+
+
+/* Keep the hero highlights and academy footer clearly separated on phones */
+@media(max-width:650px){
+  .hero{
+    min-height:0;
+    padding-bottom:28px;
+  }
+  .hero-stats{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    margin-top:38px;
+    align-items:start;
+  }
+  .hero-stats div{
+    min-width:0;
+    gap:8px;
+  }
+  .hero-stats strong{
+    font-size:18px;
+    line-height:1.2;
+  }
+  .hero-stats span{
+    display:block;
+    max-width:none;
+    font-size:12px;
+    line-height:1.5;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .hero-foot{
+    position:static;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:9px;
+    margin-top:30px;
+    padding:18px 0 0;
+    font-size:10px;
+    line-height:1.6;
+    letter-spacing:1px;
+    white-space:normal;
+  }
+  .hero-foot span{
+    display:block;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}
