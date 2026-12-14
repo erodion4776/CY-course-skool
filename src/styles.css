@@ -1406,3 +1406,28 @@ body { margin: 0; color: #f7f8fb; }
     touch-action: pan-y !important;
   }
 }
+
+
+/* Allow normal vertical page scrolling through the Creative Store rail */
+@media (max-width: 760px) {
+  .academy-home .academy-store {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    touch-action: pan-y !important;
+  }
+  .academy-home .academy-store .academy-section-head,
+  .academy-home .academy-store .academy-store-action {
+    touch-action: pan-y !important;
+  }
+  .academy-home .academy-store .academy-store-track {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    touch-action: pan-x pan-y !important;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .academy-home .academy-store .academy-store-card {
+    touch-action: pan-x pan-y !important;
+  }
+}
