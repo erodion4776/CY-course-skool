@@ -1132,3 +1132,22 @@ footer .footer-links a:hover{color:var(--academy-gold)}
  .academy-store-track{grid-template-columns:1fr!important}
  .academy-advisory-grid{grid-template-columns:1fr 1fr!important}
 }
+
+/* Keep the flagship action prominent; make supporting actions quieter */
+.academy-store-action .academy-button-gold,
+.academy-advisory .academy-button-gold,
+.academy-community .academy-button-gold{
+ background:transparent!important;
+ color:#f1d9a9!important;
+ border:1px solid rgba(229,169,60,.55)!important;
+}
+.academy-store-action .academy-button-gold:hover,
+.academy-advisory .academy-button-gold:hover,
+.academy-community .academy-button-gold:hover{
+ background:rgba(229,169,60,.1)!important;
+}
+@media(max-width:760px){
+ .academy-tools .academy-swipe-hint,
+ .academy-courses .academy-swipe-hint,
+ .academy-store .academy-swipe-hint{display:none}
+}
