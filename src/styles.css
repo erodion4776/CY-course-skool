@@ -1047,3 +1047,88 @@ footer{color:#d2d9e3}
     box-sizing:border-box;
   }
 }
+
+
+/* Final responsive refinement — consistent page edges, visible content and clear actions */
+.academy-home{overflow:visible;background:#080e1a}
+.academy-home > section{position:relative}
+.academy-hero{overflow:visible;background:radial-gradient(ellipse at 100% 24%,rgba(229,169,60,.12),transparent 42%),linear-gradient(130deg,#080e1a,#0d192a 62%,#080e1a)}
+.academy-hero-glow{right:-80px;top:75px;opacity:.7;pointer-events:none}
+.academy-hero-inner{position:relative;z-index:1}
+.academy-hero-actions .academy-button-gold{background:var(--academy-gold);color:#111827}
+.academy-hero-actions .academy-button-outline{background:transparent;border:1px solid rgba(229,169,60,.65);color:#f5e5c4}
+.academy-hero-actions .academy-button-outline:hover{background:rgba(229,169,60,.1)}
+.academy-pillars span{color:#d3dce8;font-size:12px;font-weight:600}
+.academy-tool-track{height:auto;min-height:68px;overflow:hidden;display:flex;align-items:center;padding:8px 0}
+.academy-tool-marquee{align-items:center;min-height:58px}
+.academy-tool-row{align-items:center;min-height:58px}
+.academy-tool-chip{height:52px;white-space:nowrap;flex-wrap:nowrap;line-height:1;overflow:visible}
+.academy-track-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.academy-track-tabs button{white-space:normal;min-width:0;justify-content:center;line-height:1.35;text-align:center}
+.academy-course-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.academy-course-card{min-width:0;width:100%;min-height:250px}
+.academy-store-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.academy-store-card{min-width:0;width:100%}
+.academy-store .academy-section-head{margin-bottom:26px}
+.academy-store .academy-section-head h2{display:block}
+.academy-video-card{background:radial-gradient(ellipse at 70% 25%,rgba(229,169,60,.23),transparent 34%),radial-gradient(ellipse at 20% 85%,rgba(67,108,151,.3),transparent 45%),linear-gradient(135deg,#1b2c43,#0b1422 70%);box-shadow:inset 0 0 70px rgba(229,169,60,.07)}
+.academy-advisory-grid{gap:12px}
+.academy-advisory-grid>div{padding:18px;border-radius:8px;background:linear-gradient(145deg,#14243a,#0d1929);border:1px solid rgba(229,169,60,.2)}
+.academy-faq details{margin:10px 0;padding:0;border:1px solid rgba(229,169,60,.2);border-radius:8px;background:#101d2e}
+.academy-faq summary{padding:18px 20px;font-size:14px}
+.academy-faq details p{padding:0 20px 18px}
+.academy-faq details[open] p{padding-top:0}
+footer .footer-links{flex-wrap:wrap;row-gap:12px}
+footer .footer-links a{color:#aab8ca}
+footer .footer-links a:hover{color:var(--academy-gold)}
+.policy-page{max-width:900px}
+.policy-page>p{max-width:780px}
+.policy-section{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.policy-section h2{font-size:23px}
+.policy-section p{margin:0}
+.policy-review-note{margin:28px 0;color:#e7c98d!important;font-size:12px!important}
+@media(max-width:760px){
+ .academy-home{overflow:hidden}
+ .academy-home>section{padding-left:20px!important;padding-right:20px!important}
+ .academy-hero{padding-top:72px!important;padding-bottom:45px!important;overflow:hidden}
+ .academy-hero-glow{right:-235px;top:80px;width:360px;height:360px;opacity:.42}
+ .academy-hero-actions{display:flex;flex-direction:column;align-items:stretch}
+ .academy-hero-actions .academy-button{width:100%}
+ .academy-hero-actions .academy-button-gold{order:0}
+ .academy-hero-actions .academy-button-outline{order:1}
+ .academy-pillars{gap:10px}
+ .academy-pillars>div{min-width:0}
+ .academy-pillars b{color:#fff}
+ .academy-pillars span{font-size:11px;line-height:1.45;color:#dbe4ef;font-weight:600}
+ .academy-tools,.academy-store,.academy-courses,.academy-faq{padding:58px 20px!important}
+ .academy-tool-track{height:72px;min-height:72px;padding:8px 0;overflow:hidden}
+ .academy-tool-marquee,.academy-tool-row{min-height:56px;align-items:center}
+ .academy-tool-chip{height:48px;min-height:48px;padding:12px 16px!important;flex-basis:142px!important;min-width:142px!important;font-size:13px;white-space:nowrap}
+ .academy-intro,.academy-masterclass,.academy-advisory{padding:58px 20px!important;gap:22px!important}
+ .academy-video-card{min-height:210px}
+ .academy-master-art{display:none!important}
+ .academy-masterclass{grid-template-columns:minmax(0,1fr)!important}
+ .academy-track-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible!important;padding:6px 0 14px!important}
+ .academy-track-tabs button{width:100%;min-width:0;min-height:62px;padding:10px 8px;font-size:11px;white-space:normal;line-height:1.35}
+ .academy-course-track{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px;overflow:visible!important;padding:10px 0!important}
+ .academy-course-card{width:100%;min-width:0;min-height:220px;padding:20px}
+ .academy-course-card h3{font-size:21px;margin:17px 0 8px}
+ .academy-store-track{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;overflow:visible!important;padding:8px 0!important}
+ .academy-store-card{width:100%;min-width:0;min-height:190px;padding:15px}
+ .academy-store-card h3{font-size:19px;overflow-wrap:anywhere}
+ .academy-store-card p{font-size:11px}
+ .academy-store-card>b{font-size:10px;gap:5px}
+ .academy-advisory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ .academy-advisory-grid>div{padding:14px;min-width:0}
+ .academy-advisory-grid>div p{font-size:11px;line-height:1.55}
+ .academy-community{padding:58px 20px!important}
+ .academy-faq{padding-top:58px!important;padding-bottom:58px!important}
+ footer{align-items:flex-start}
+ footer .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:12px}
+}
+@media(max-width:390px){
+ .academy-pillars span{font-size:10px}
+ .academy-track-tabs button{font-size:10px}
+ .academy-store-track{grid-template-columns:1fr!important}
+ .academy-advisory-grid{grid-template-columns:1fr 1fr!important}
+}
