@@ -751,3 +751,154 @@ footer{color:#d2d9e3}
  .academy-community-mark{display:none}
  .academy-modal{padding:22px}
 }
+
+
+/* Mobile-first motion and interaction polish — CyAzor AI Academy */
+.academy-home .academy-reveal{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .65s ease-out,transform .65s cubic-bezier(.2,.65,.3,1);
+  will-change:opacity,transform;
+}
+.academy-home .academy-reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.academy-home .academy-tool-track,
+.academy-home .academy-course-track,
+.academy-home .academy-store-track{
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+}
+.academy-home .academy-tool-track::-webkit-scrollbar,
+.academy-home .academy-course-track::-webkit-scrollbar,
+.academy-home .academy-store-track::-webkit-scrollbar{
+  display:none;
+}
+.academy-home .academy-tool-chip,
+.academy-home .academy-course-card,
+.academy-home .academy-store-card{
+  scroll-snap-align:start;
+  scroll-snap-stop:normal;
+}
+.academy-home .academy-play{
+  position:relative;
+  animation:academy-play-pulse 2.4s ease-in-out infinite;
+  box-shadow:0 0 22px rgba(229,169,60,.24);
+}
+.academy-home .academy-play::before{
+  content:"";
+  position:absolute;
+  inset:-9px;
+  border:1px solid rgba(229,169,60,.7);
+  border-radius:50%;
+  pointer-events:none;
+  animation:academy-play-ping 2.4s ease-out infinite;
+}
+@keyframes academy-play-pulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(229,169,60,.2)}
+  50%{transform:scale(1.08);box-shadow:0 0 30px rgba(229,169,60,.42)}
+}
+@keyframes academy-play-ping{
+  0%{transform:scale(.88);opacity:.75}
+  75%,100%{transform:scale(1.55);opacity:0}
+}
+.academy-home .academy-art-ring.ring-b{
+  animation:academy-outer-ring-spin 20s linear infinite;
+  transform-origin:center;
+}
+@keyframes academy-outer-ring-spin{
+  from{transform:rotate(55deg)}
+  to{transform:rotate(415deg)}
+}
+.academy-home .academy-faq details{
+  overflow:hidden;
+}
+.academy-home .academy-faq summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  list-style:none;
+}
+.academy-home .academy-faq summary::-webkit-details-marker{
+  display:none;
+}
+.academy-home .academy-faq summary::after{
+  content:"⌄";
+  flex:0 0 auto;
+  color:var(--academy-gold);
+  font-size:20px;
+  line-height:1;
+  transform:rotate(0deg);
+  transform-origin:center;
+  transition:transform .3s ease-out;
+}
+.academy-home .academy-faq details[open] summary::after{
+  transform:rotate(90deg);
+}
+.academy-home .academy-faq details p{
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  margin:0;
+  transition:max-height .3s ease-out,opacity .3s ease-out,margin .3s ease-out;
+}
+.academy-home .academy-faq details[open] p{
+  max-height:260px;
+  opacity:1;
+  margin:12px 0 0;
+}
+@media(max-width:760px){
+  .academy-home{min-width:0}
+  .academy-home section{min-width:0;max-width:100%}
+  .academy-home .academy-tools,
+  .academy-home .academy-courses,
+  .academy-home .academy-store{
+    overflow:hidden;
+  }
+  .academy-home .academy-tool-track,
+  .academy-home .academy-course-track,
+  .academy-home .academy-store-track{
+    width:100%;
+    max-width:100%;
+    touch-action:pan-x;
+    padding-bottom:20px;
+  }
+  .academy-home .academy-tool-row{padding-right:5vw}
+  .academy-home .academy-course-card,
+  .academy-home .academy-store-card{
+    flex:0 0 min(84vw,340px);
+  }
+  .academy-home .academy-intro,
+  .academy-home .academy-masterclass,
+  .academy-home .academy-advisory{
+    min-width:0;
+  }
+  .academy-home .academy-video-card{width:100%;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .academy-home .academy-reveal{
+    opacity:1;
+    transform:none;
+    transition:none;
+    will-change:auto;
+  }
+  .academy-home .academy-play,
+  .academy-home .academy-play::before,
+  .academy-home .academy-art-ring.ring-b{
+    animation:none!important;
+  }
+  .academy-home .academy-faq summary::after,
+  .academy-home .academy-faq details p{
+    transition:none!important;
+  }
+  .academy-home .academy-tool-track,
+  .academy-home .academy-course-track,
+  .academy-home .academy-store-track{
+    scroll-behavior:auto;
+  }
+}
