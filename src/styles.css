@@ -146,3 +146,66 @@
 .community-coming{padding:22px 28px;border:1px solid rgba(180,243,106,.3);color:#aaa;font-size:9px;letter-spacing:1.7px;line-height:2;white-space:nowrap;text-align:center}
 .community-coming b{color:var(--lime);font-size:12px}
 @media(max-width:650px){.intro-video-section{grid-template-columns:1fr;padding:55px 0;gap:20px}.intro-video-placeholder{min-height:190px}.creative-gallery{padding:55px 0}.free-community-note{align-items:flex-start;flex-direction:column;padding:55px 0}}
+
+
+/* Animated Create with AI feature artwork */
+.masterclass-art{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(139,93,215,.28),transparent 42%),
+    radial-gradient(ellipse at 15% 85%,rgba(180,243,106,.09),transparent 38%),
+    linear-gradient(145deg,#171827,#090b13);
+}
+.masterclass-art::before,
+.masterclass-art::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:230px;height:230px;border-radius:50%;
+  border:1px solid rgba(180,243,106,.13);
+  box-shadow:0 0 55px rgba(150,105,220,.12),inset 0 0 45px rgba(150,105,220,.08);
+  animation:ai-halo-breathe 5s ease-in-out infinite;
+}
+.masterclass-art::after{
+  width:310px;height:310px;
+  border-color:rgba(159,126,224,.12);
+  animation-delay:-2.5s;
+}
+.art-orbit{will-change:transform;transform-origin:center;filter:drop-shadow(0 0 8px rgba(180,243,106,.14))}
+.orbit-one{animation:ai-orbit-one 18s linear infinite}
+.orbit-two{animation:ai-orbit-two 24s linear infinite}
+.art-core{
+  position:relative;
+  z-index:1;
+  animation:ai-core-float 4.8s ease-in-out infinite,ai-core-glow 3.8s ease-in-out infinite;
+}
+.art-core::before{
+  content:"";
+  position:absolute;inset:-11px;border-radius:50%;
+  border:1px solid rgba(180,243,106,.3);
+  animation:ai-core-ring 3.2s ease-out infinite;
+}
+.art-core::after{
+  content:"";
+  position:absolute;inset:12px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent,rgba(180,243,106,.16),transparent 35%);
+  animation:ai-core-sweep 8s linear infinite;
+  pointer-events:none;
+}
+.art-core svg{filter:drop-shadow(0 0 12px rgba(180,243,106,.75));animation:ai-sparkle 2.4s ease-in-out infinite}
+.art-core strong,.art-core small{position:relative;z-index:2}
+.art-tag{z-index:2;box-shadow:0 8px 30px rgba(0,0,0,.2);backdrop-filter:blur(8px)}
+.tag-top{animation:ai-tag-float 5.2s ease-in-out infinite}
+.tag-bottom{animation:ai-tag-float 5.8s ease-in-out infinite reverse}
+@keyframes ai-halo-breathe{0%,100%{transform:scale(.92);opacity:.42}50%{transform:scale(1.09);opacity:.9}}
+@keyframes ai-orbit-one{from{transform:rotate(-28deg)}to{transform:rotate(332deg)}}
+@keyframes ai-orbit-two{from{transform:rotate(35deg)}to{transform:rotate(-325deg)}}
+@keyframes ai-core-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ai-core-glow{0%,100%{box-shadow:0 0 45px rgba(180,243,106,.1),0 0 90px rgba(130,92,195,.12)}50%{box-shadow:0 0 75px rgba(180,243,106,.22),0 0 120px rgba(130,92,195,.2)}}
+@keyframes ai-core-ring{0%{transform:scale(.92);opacity:.75}100%{transform:scale(1.24);opacity:0}}
+@keyframes ai-core-sweep{to{transform:rotate(360deg)}}
+@keyframes ai-sparkle{0%,100%{transform:scale(.94) rotate(-7deg);opacity:.8}50%{transform:scale(1.12) rotate(7deg);opacity:1}}
+@keyframes ai-tag-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){
+  .masterclass-art::before,.masterclass-art::after,.art-orbit,.art-core,.art-core::before,.art-core::after,.art-core svg,.art-tag{animation:none!important}
+}
