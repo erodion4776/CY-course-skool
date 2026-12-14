@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState,type FormEvent} from "react";
 import {Link,Route,Routes,useNavigate,useParams,useSearchParams} from "react-router-dom";
-import {ArrowRight,BookOpen,GraduationCap,LockKeyhole,Sparkles,Menu,Plus,Search,PlayCircle,CheckCircle2,Clock3,Users,CreditCard,Settings,Trash2,Eye,EyeOff,ShieldCheck,ShoppingBag,Scale,HeartHandshake,Globe2,Video,FileDown,MessageCircle} from "lucide-react";
+import {ArrowRight,BookOpen,GraduationCap,LockKeyhole,Sparkles,Menu,Plus,Search,PlayCircle,CheckCircle2,Clock3,Users,CreditCard,Settings,Trash2,Eye,EyeOff,ShieldCheck,ShoppingBag,Scale,HeartHandshake,Video,MessageCircle} from "lucide-react";
 import {supabase} from "./lib/supabase";
 type Course={id:string;title:string;slug:string;subtitle:string;description:string;category:string;level:string;duration:string;language:string;price:number;currency:string;cover_url:string;payment_link_url:string;stripe_payment_link_id:string;is_free:boolean;is_published:boolean;featured:boolean};
 type Profile={id:string;full_name:string;role:"student"|"admin"};
