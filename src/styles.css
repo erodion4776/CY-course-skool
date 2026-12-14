@@ -956,3 +956,94 @@ footer{color:#d2d9e3}
   }
   .academy-home .academy-tool-row[aria-hidden="true"]{display:none}
 }
+
+
+/* Mobile edge alignment — consistent 20px page gutter */
+@media(max-width:760px){
+  html,body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+  }
+  .site-shell{
+    width:100%;
+    max-width:100%;
+    padding-left:20px;
+    padding-right:20px;
+    overflow-x:clip;
+  }
+  .academy-home{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:clip;
+  }
+  .academy-home > section{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    padding-left:0;
+    padding-right:0;
+    margin-left:0;
+    margin-right:0;
+    box-sizing:border-box;
+  }
+  .academy-home .academy-faq{
+    width:100%;
+    max-width:none;
+    margin-left:0;
+    margin-right:0;
+    padding-left:0;
+    padding-right:0;
+  }
+  .academy-home .academy-track-tabs,
+  .academy-home .academy-course-track,
+  .academy-home .academy-store-track{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    margin-left:0;
+    margin-right:0;
+    padding-right:0;
+    box-sizing:border-box;
+  }
+  .academy-home .academy-track-tabs{
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+  }
+  .academy-home .academy-course-track,
+  .academy-home .academy-store-track{
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+  }
+  .academy-home .academy-intro,
+  .academy-home .academy-masterclass,
+  .academy-home .academy-advisory{
+    width:100%;
+    min-width:0;
+    grid-template-columns:minmax(0,1fr);
+    box-sizing:border-box;
+  }
+  .academy-home .academy-video-card,
+  .academy-home .academy-master-art,
+  .academy-home .academy-advisory-grid,
+  .academy-home .academy-advisory-grid > div{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .academy-home .academy-advisory-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .academy-home .academy-course-card,
+  .academy-home .academy-store-card{
+    flex:0 0 min(100%,340px);
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  .academy-home .academy-button{
+    max-width:100%;
+    box-sizing:border-box;
+  }
+}
