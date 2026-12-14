@@ -469,3 +469,58 @@ footer{color:#d2d9e3}
   .hero-stats strong{font-family:Georgia,'Times New Roman',serif;color:#e8bf75}
   .hero-stats span{color:#fff}
 }
+
+
+/* Blend the Create with AI artwork and moving tools strip into the navy-and-gold site theme */
+.masterclass-art{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(232,191,117,.15),transparent 48%),
+    radial-gradient(ellipse at 18% 85%,rgba(111,145,181,.16),transparent 42%),
+    linear-gradient(135deg,#10213a 0%,#1a304b 55%,#263b55 100%);
+  border:1px solid rgba(232,191,117,.28);
+}
+.masterclass-art::before,.masterclass-art::after{
+  border-color:rgba(232,191,117,.2);
+  box-shadow:0 0 50px rgba(232,191,117,.08),inset 0 0 40px rgba(232,191,117,.05);
+}
+.art-orbit{border-color:rgba(232,191,117,.3)}
+.art-core{
+  background:radial-gradient(circle at 35% 30%,#38506b,#172b45 72%);
+  border-color:rgba(232,191,117,.65);
+  box-shadow:0 0 55px rgba(232,191,117,.14),0 0 90px rgba(20,42,68,.35);
+  color:#e8bf75;
+}
+.art-core strong{color:#fff}
+.art-core small{color:#dce3ec}
+.art-tag{
+  color:#f7e4c3;
+  border-color:rgba(232,191,117,.32);
+  background:rgba(20,39,62,.88);
+  box-shadow:0 8px 24px rgba(5,15,28,.16);
+}
+.ai-tools-showcase{
+  background:linear-gradient(115deg,#10213a 0%,#1a304b 54%,#263b55 100%);
+  border-bottom-color:rgba(232,191,117,.25);
+}
+.ai-tools-viewport{
+  background:transparent;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
+}
+.ai-tool-logo{
+  background:linear-gradient(145deg,rgba(37,59,83,.94),rgba(19,39,62,.96));
+  border-color:rgba(232,191,117,.28);
+  box-shadow:0 10px 28px rgba(4,15,29,.18);
+  color:#fff;
+}
+.ai-tool-logo:hover{
+  border-color:rgba(232,191,117,.7);
+  box-shadow:0 16px 35px rgba(4,15,29,.25),0 0 22px rgba(232,191,117,.1);
+}
+.ai-tools-track{background:transparent}
+@media(max-width:650px){
+  .masterclass-art{
+    background:
+      radial-gradient(ellipse at 50% 48%,rgba(232,191,117,.14),transparent 48%),
+      linear-gradient(135deg,#10213a 0%,#1a304b 55%,#263b55 100%);
+  }
+}
