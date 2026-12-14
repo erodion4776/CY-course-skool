@@ -1352,3 +1352,45 @@ body { margin: 0; color: #f7f8fb; }
     touch-action: pan-y;
   }
 }
+
+
+/* Correct mobile learning-path grids: never trap vertical page scrolling */
+@media (max-width: 760px) {
+  .academy-home .academy-courses {
+    overflow: visible !important;
+    touch-action: pan-y !important;
+  }
+  .academy-home .academy-courses .academy-track-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 6px 0 14px !important;
+    overflow: visible !important;
+    touch-action: pan-y !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+  .academy-home .academy-courses .academy-course-track {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    gap: 12px !important;
+    overflow: visible !important;
+    touch-action: pan-y !important;
+    overscroll-behavior: auto !important;
+    scroll-snap-type: none !important;
+  }
+  .academy-home .academy-courses .academy-course-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    touch-action: pan-y !important;
+  }
+}
