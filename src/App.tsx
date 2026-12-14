@@ -12,6 +12,30 @@ function CourseCard({course}:{course:Course}){return <Link className="course-car
 function Home(){
  const[courses,setCourses]=useState<Course[]>([]),[loading,setLoading]=useState(true),[track,setTrack]=useState<"creative"|"legal">("creative"),[videoOpen,setVideoOpen]=useState(false),[notifyCourse,setNotifyCourse]=useState("");
  useEffect(()=>{if(!supabase){setLoading(false);return;}supabase.from("courses").select("*").eq("is_published",true).order("featured",{ascending:false}).then(({data})=>{setCourses((data||[]) as Course[]);setLoading(false);});},[]);
+ useEffect(()=>{
+  const root=document.querySelector(".academy-home");
+  if(!root)return;
+  const targets=root.querySelectorAll(
+   ".academy-section-head,.academy-tool-chip,.academy-intro>div,.academy-video-card,.academy-master-copy,.academy-master-art,.academy-course-card,.academy-store-card,.academy-advisory-grid>div,.academy-community>div,.academy-faq>*"
+  );
+  const nodes=Array.from(targets);
+  nodes.forEach(node=>node.classList.add("academy-reveal"));
+  if(!("IntersectionObserver" in window)){
+   nodes.forEach(node=>node.classList.add("is-visible"));
+   return;
+  }
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.add("is-visible");
+     observer.unobserve(entry.target);
+    }
+   });
+  },{threshold:0.12,rootMargin:"0px 0px -36px 0px"});
+  nodes.forEach(node=>observer.observe(node));
+  return()=>observer.disconnect();
+ },[]);
+
  const featured=courses.find(c=>c.slug==="ai-digital-content-creation-masterclass")||courses.find(c=>c.featured);
  const upcoming=[
   {title:"AI Movie Creation Masterclass",track:"creative",tag:"FILMMAKING",description:"Plan, create and edit engaging AI-powered films."},
