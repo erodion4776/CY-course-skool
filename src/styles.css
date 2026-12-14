@@ -317,3 +317,52 @@ p{font-size:16px;line-height:1.85;font-weight:600;color:#d5d5dd}
     overflow-wrap:anywhere;
   }
 }
+
+
+/* Match the bold, high-contrast typography in the reference screenshot */
+.hero-stats{
+  gap:42px;
+  margin-top:58px;
+}
+.hero-stats div{
+  gap:9px;
+}
+.hero-stats strong{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(25px,3vw,34px);
+  line-height:1.15;
+  font-weight:700;
+  letter-spacing:-.5px;
+  color:#e9c477;
+}
+.hero-stats span{
+  font-size:17px;
+  line-height:1.55;
+  font-weight:700;
+  color:#fff;
+}
+.hero-foot{
+  font-size:11px;
+  font-weight:700;
+  color:#d6d6df;
+  letter-spacing:1.3px;
+}
+@media(max-width:650px){
+  .hero-stats{
+    gap:13px;
+    margin-top:38px;
+  }
+  .hero-stats strong{
+    font-size:21px;
+  }
+  .hero-stats span{
+    font-size:14px;
+    line-height:1.5;
+    font-weight:700;
+  }
+  .hero-foot{
+    font-size:10px;
+    font-weight:700;
+    line-height:1.7;
+  }
+}
