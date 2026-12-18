@@ -19,6 +19,8 @@ create table if not exists public.academy_subscriptions (
  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
 create index if not exists academy_subscriptions_user_status_idx on public.academy_subscriptions(user_id,status);
+create index if not exists academy_subscriptions_granted_by_idx on public.academy_subscriptions(granted_by);
+create index if not exists enrollments_granted_by_idx on public.enrollments(granted_by);
 create index if not exists enrollments_granted_by_idx on public.enrollments(granted_by);
 create index if not exists academy_subscriptions_granted_by_idx on public.academy_subscriptions(granted_by);
 
@@ -28,6 +30,7 @@ create table if not exists public.course_related (
  position integer not null default 0, created_at timestamptz not null default now(),
  primary key(course_id,related_course_id), constraint course_related_not_self check(course_id<>related_course_id)
 );
+create index if not exists course_related_related_course_idx on public.course_related(related_course_id);
 create index if not exists course_related_related_course_idx on public.course_related(related_course_id);
 
 create table if not exists public.newsletter_subscribers (
@@ -47,6 +50,7 @@ create table if not exists public.newsletter_deliveries (
  status text not null default 'pending' check(status in ('pending','sent','failed')), error_message text, sent_at timestamptz,
  created_at timestamptz not null default now(), unique(campaign_id,email)
 );
+create index if not exists newsletter_deliveries_subscriber_idx on public.newsletter_deliveries(subscriber_id);
 create index if not exists newsletter_deliveries_subscriber_idx on public.newsletter_deliveries(subscriber_id);
 
 alter table public.academy_subscriptions enable row level security;
@@ -80,4 +84,14 @@ begin update public.profiles set email=new.email where id=new.id; return new; en
 drop trigger if exists sync_profile_email_after_auth_write on auth.users;
 create trigger sync_profile_email_after_auth_write after insert or update of email on auth.users for each row execute function public.sync_profile_email();
 revoke all on function public.sync_profile_email() from public,anon,authenticated;
+
+-- Subscription grants also unlock lessons, module records, prompts and private media.
+drop policy if exists "modules visible for enrolled or admin" on public.course_modules;
+create policy "modules visible for enrolled or admin" on public.course_modules for select to authenticated using ((select private.is_admin()) or exists(select 1 from public.courses c where c.id=course_modules.course_id and c.is_published=true and (c.is_free or coalesce(c.price,0)=0 or exists(select 1 from public.enrollments e where e.course_id=c.id and e.user_id=(select auth.uid()) and e.status='active') or exists(select 1 from public.academy_subscriptions s where s.user_id=(select auth.uid()) and s.status='active' and (s.ends_at is null or s.ends_at>now())))));
+drop policy if exists "lessons visible for enrolled or preview" on public.lessons;
+create policy "lessons visible for enrolled or preview" on public.lessons for select to authenticated using ((select private.is_admin()) or is_preview or exists(select 1 from public.course_modules m join public.courses c on c.id=m.course_id where m.id=lessons.module_id and c.is_published=true and (c.is_free or coalesce(c.price,0)=0 or exists(select 1 from public.enrollments e where e.course_id=c.id and e.user_id=(select auth.uid()) and e.status='active') or exists(select 1 from public.academy_subscriptions s where s.user_id=(select auth.uid()) and s.status='active' and (s.ends_at is null or s.ends_at>now())))));
+drop policy if exists "Students read prompts for accessible courses" on public.course_prompts;
+create policy "Students read prompts for accessible courses" on public.course_prompts for select to authenticated using (exists(select 1 from public.courses c where c.id=course_prompts.course_id and c.is_published=true and (c.is_free or coalesce(c.price,0)=0 or exists(select 1 from public.enrollments e where e.course_id=c.id and e.user_id=(select auth.uid()) and e.status='active') or exists(select 1 from public.academy_subscriptions s where s.user_id=(select auth.uid()) and s.status='active' and (s.ends_at is null or s.ends_at>now())))));
+drop policy if exists "Enrolled students read private course media" on storage.objects;
+create policy "Enrolled students read private course media" on storage.objects for select to authenticated using (bucket_id='course-private-media' and (exists(select 1 from public.enrollments e where e.user_id=(select auth.uid()) and e.status='active' and (storage.foldername(objects.name))[1]=e.course_id::text) or exists(select 1 from public.academy_subscriptions s where s.user_id=(select auth.uid()) and s.status='active' and (s.ends_at is null or s.ends_at>now()))));
 update public.profiles p set email=u.email from auth.users u where u.id=p.id and coalesce(p.email,'')='';
