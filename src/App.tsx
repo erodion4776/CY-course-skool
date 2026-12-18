@@ -73,8 +73,8 @@ function Home(){
      <li>Master practical AI troubleshooting techniques.</li>
     </ul>
     <div className="academy-correction-price"><strong>$39.99</strong><span>Launch Special <del>$79.99</del><small>One-time payment. No subscription.</small></span></div>
-    <span className="academy-button academy-button-gold academy-enroll-pending" aria-disabled="true">Enroll Now <ArrowRight size={18}/></span>
-    <small className="academy-enrollment-note">Course enrollment link will be connected when the third-party classroom is ready.</small>
+    <Link className="academy-button academy-button-gold" to="/courses/ai-video-correction-masterclass">View Course & Enrol <ArrowRight size={18}/></Link>
+    <small className="academy-enrollment-note">Read the full course description, watch the introduction and enrol securely.</small>
    </div>
    <div className="academy-correction-side">
     <div className="academy-correction-art"><Video size={42}/><b>FIX THE FRAME.<br/>SAVE THE CREDITS.</b><span>AI VIDEO CORRECTION</span></div>
