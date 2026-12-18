@@ -1540,3 +1540,33 @@ body { margin: 0; color: #f7f8fb; }
 .lesson-row>span{flex:1;min-width:0}
 .lesson-row button{cursor:pointer}
 @media(max-width:760px){.classroom-welcome,.classroom-prompts{padding:16px;margin-bottom:16px}.classroom-prompts pre{font-size:13px}.lesson-row{flex-wrap:wrap}.lesson-row>span{flex-basis:100%}}
+
+
+/* AI Video Correction Masterclass and creative-service launch sections */
+.academy-correction-course{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:clamp(28px,5vw,72px);padding:clamp(56px,8vw,104px) clamp(22px,7vw,100px);background:linear-gradient(135deg,#09152e 0%,#101f3c 58%,#111a2c 100%);color:#f8f5ed;border-top:1px solid rgba(211,174,92,.28);border-bottom:1px solid rgba(211,174,92,.28)}
+.academy-correction-copy{max-width:760px;align-self:center}
+.academy-correction-copy h2{font-family:inherit;font-size:clamp(2.25rem,5vw,4.2rem);line-height:1.06;margin:14px 0 16px;color:#fff}
+.academy-correction-copy h2 em{color:#d9b66a;font-style:normal}
+.academy-correction-copy h3{font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.45;color:#e9c879;margin:0 0 14px}
+.academy-correction-copy>p,.academy-correction-service p{color:#d0d7e4;line-height:1.8}
+.academy-correction-copy h4{font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:#e8c779;margin:26px 0 12px}
+.academy-correction-outcomes{display:grid;gap:11px;padding:0;margin:0 0 26px;list-style:none}
+.academy-correction-outcomes li{position:relative;padding-left:27px;color:#f1f2f5;line-height:1.55}
+.academy-correction-outcomes li:before{content:"✓";position:absolute;left:0;color:#e3bd6b;font-weight:800}
+.academy-correction-price{display:flex;align-items:center;gap:18px;margin:24px 0}
+.academy-correction-price>strong{font-size:clamp(2.5rem,5vw,3.5rem);color:#e9c779}
+.academy-correction-price>span{display:flex;flex-direction:column;gap:3px;color:#f4e5bd;font-weight:700}
+.academy-correction-price del{color:#aab2c1;font-weight:400}
+.academy-correction-price small,.academy-enrollment-note{display:block;color:#b9c3d3;font-size:.82rem;font-weight:400}
+.academy-enroll-pending{opacity:.78;cursor:not-allowed}
+.academy-enrollment-note{margin-top:10px}
+.academy-correction-side{display:grid;gap:18px;align-content:center}
+.academy-correction-art{min-height:220px;border:1px solid rgba(222,185,104,.45);border-radius:22px;background:radial-gradient(circle at 50% 25%,rgba(212,171,87,.22),transparent 58%),#0b1428;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#e8c779;text-align:center;padding:24px}
+.academy-correction-art b{font-size:1.45rem;line-height:1.25;letter-spacing:.06em;color:#fff}
+.academy-correction-art span{font-size:.7rem;letter-spacing:.18em;color:#c7cedb}
+.academy-correction-service{padding:24px;border:1px solid rgba(222,185,104,.3);border-radius:18px;background:rgba(255,255,255,.045);display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.academy-correction-service h3{font-size:1.25rem;color:#fff;margin:0}
+.academy-correction-service>strong{font-size:1.6rem;color:#e9c779}
+.academy-correction-service>small{color:#bdc6d5;line-height:1.55}
+.academy-correction-service .academy-button{margin-top:5px}
+@media(max-width:800px){.academy-correction-course{grid-template-columns:1fr;padding:54px 22px;gap:32px}.academy-correction-art{min-height:180px}}
