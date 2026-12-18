@@ -100,3 +100,55 @@ update public.profiles p set email=u.email from auth.users u where u.id=p.id and
 grant insert on public.newsletter_subscribers to anon,authenticated;
 drop policy if exists "Public can subscribe to newsletter" on public.newsletter_subscribers;
 create policy "Public can subscribe to newsletter" on public.newsletter_subscribers for insert to anon,authenticated with check(status='subscribed' and email ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}$');
+
+
+-- PIN-protected promotion of registered academy users to admin.
+create extension if not exists pgcrypto with schema extensions;
+create table if not exists private.academy_admin_access (
+  id boolean primary key default true check (id = true),
+  pin_hash text not null,
+  updated_by uuid references auth.users(id),
+  updated_at timestamptz not null default now()
+);
+revoke all on private.academy_admin_access from public, anon, authenticated;
+
+create or replace function public.set_academy_admin_pin(p_pin text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null or not private.is_admin() then raise exception 'Only an existing academy admin can register the access PIN.'; end if;
+  if p_pin is null or p_pin !~ '^[0-9]{8,12}$' then raise exception 'PIN must contain 8 to 12 digits.'; end if;
+  insert into private.academy_admin_access(id,pin_hash,updated_by,updated_at)
+  values (true, extensions.crypt(p_pin, extensions.gen_salt('bf', 12)), auth.uid(), now())
+  on conflict (id) do update set pin_hash=excluded.pin_hash, updated_by=excluded.updated_by, updated_at=now();
+end; $$;
+
+create or replace function public.promote_academy_admin(p_user_id uuid,p_pin text)
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_hash text;
+begin
+  if auth.uid() is null or not private.is_admin() then raise exception 'Only an existing academy admin can promote users.'; end if;
+  if p_user_id is null or p_user_id=auth.uid() then raise exception 'Select another registered user.'; end if;
+  select pin_hash into v_hash from private.academy_admin_access where id=true;
+  if v_hash is null then raise exception 'Register the admin access PIN before promoting anyone.'; end if;
+  if p_pin is null or extensions.crypt(p_pin,v_hash)<>v_hash then raise exception 'Incorrect access PIN.'; end if;
+  perform 1 from public.profiles where id=p_user_id;
+  if not found then raise exception 'User profile was not found.'; end if;
+  perform set_config('app.academy_admin_promotion','on',true);
+  update public.profiles set role='admin' where id=p_user_id;
+end; $$;
+
+create or replace function public.guard_academy_admin_role_change()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if new.role is distinct from old.role and coalesce(current_setting('app.academy_admin_promotion',true),'')<>'on' then
+    raise exception 'Admin role changes must use the verified access PIN workflow.';
+  end if;
+  return new;
+end; $$;
+drop trigger if exists guard_academy_admin_role_change on public.profiles;
+create trigger guard_academy_admin_role_change before update of role on public.profiles
+for each row execute function public.guard_academy_admin_role_change();
+revoke all on function public.set_academy_admin_pin(text) from public,anon;
+revoke all on function public.promote_academy_admin(uuid,text) from public,anon;
+grant execute on function public.set_academy_admin_pin(text) to authenticated;
+grant execute on function public.promote_academy_admin(uuid,text) to authenticated;
