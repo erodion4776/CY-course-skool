@@ -19,6 +19,8 @@ create table if not exists public.academy_subscriptions (
  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
 create index if not exists academy_subscriptions_user_status_idx on public.academy_subscriptions(user_id,status);
+create index if not exists enrollments_granted_by_idx on public.enrollments(granted_by);
+create index if not exists academy_subscriptions_granted_by_idx on public.academy_subscriptions(granted_by);
 
 create table if not exists public.course_related (
  course_id uuid not null references public.courses(id) on delete cascade,
@@ -26,6 +28,7 @@ create table if not exists public.course_related (
  position integer not null default 0, created_at timestamptz not null default now(),
  primary key(course_id,related_course_id), constraint course_related_not_self check(course_id<>related_course_id)
 );
+create index if not exists course_related_related_course_idx on public.course_related(related_course_id);
 
 create table if not exists public.newsletter_subscribers (
  id uuid primary key default gen_random_uuid(), email text not null unique, full_name text not null default '',
@@ -44,6 +47,7 @@ create table if not exists public.newsletter_deliveries (
  status text not null default 'pending' check(status in ('pending','sent','failed')), error_message text, sent_at timestamptz,
  created_at timestamptz not null default now(), unique(campaign_id,email)
 );
+create index if not exists newsletter_deliveries_subscriber_idx on public.newsletter_deliveries(subscriber_id);
 
 alter table public.academy_subscriptions enable row level security;
 alter table public.course_related enable row level security;
@@ -70,11 +74,10 @@ create policy "Admins manage newsletter campaigns" on public.newsletter_campaign
 drop policy if exists "Admins manage newsletter deliveries" on public.newsletter_deliveries;
 create policy "Admins manage newsletter deliveries" on public.newsletter_deliveries for all to authenticated using(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='admin')) with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='admin'));
 
-drop policy if exists "Admins update profiles" on public.profiles;
-create policy "Admins update profiles" on public.profiles for update to authenticated using(exists(select 1 from public.profiles a where a.id=(select auth.uid()) and a.role='admin')) with check(exists(select 1 from public.profiles a where a.id=(select auth.uid()) and a.role='admin'));
 
 create or replace function public.sync_profile_email() returns trigger language plpgsql security definer set search_path='' as $$
 begin update public.profiles set email=new.email where id=new.id; return new; end; $$;
 drop trigger if exists sync_profile_email_after_auth_write on auth.users;
 create trigger sync_profile_email_after_auth_write after insert or update of email on auth.users for each row execute function public.sync_profile_email();
+revoke all on function public.sync_profile_email() from public,anon,authenticated;
 update public.profiles p set email=u.email from auth.users u where u.id=p.id and coalesce(p.email,'')='';
