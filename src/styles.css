@@ -1589,3 +1589,14 @@ body { margin: 0; color: #f7f8fb; }
 .admin-content .lesson-editor{margin:20px 0}
 .admin-content .lesson-editor small{display:block;color:#aeb9c9;line-height:1.5}
 @media(max-width:680px){.access-grant-grid{grid-template-columns:1fr}.related-course-results{padding:18px}}
+
+
+/* Academy newsletter sign-up */
+.academy-newsletter{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:28px;align-items:center;padding:clamp(28px,5vw,56px);margin:28px clamp(16px,5vw,64px);border:1px solid rgba(211,176,105,.3);border-radius:20px;background:linear-gradient(135deg,#101f39,#0a1426);color:#fff}
+.academy-newsletter h2{margin:10px 0;color:#f0d18d;font-size:clamp(1.6rem,3vw,2.4rem)}
+.academy-newsletter p{color:#c1cada;line-height:1.7}
+.academy-newsletter form{display:grid;gap:12px}
+.academy-newsletter label{display:grid;gap:6px;color:#e9dfca;font-size:13px}
+.academy-newsletter input{width:100%;padding:12px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#091321;color:#fff}
+.academy-newsletter form small{color:#c7d2e2;line-height:1.5}
+@media(max-width:700px){.academy-newsletter{grid-template-columns:1fr;margin:22px 14px;padding:22px}}
