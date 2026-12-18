@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
       .select("id,subject,body,status").eq("id", id).maybeSingle();
     if (campaignError || !campaign) return json({ error: "Newsletter campaign was not found." }, 404);
 
-    let query = admin.from("newsletter_subscribers").select("id,email,full_name").eq("status", "subscribed");
+    let query = admin.from("newsletter_subscribers").select("id,email,full_name,unsubscribe_token").eq("status", "subscribed");
     if (Array.isArray(subscriberIds)) {
       if (!subscriberIds.length) return json({ error: "Select at least one active subscriber." }, 400);
       query = query.in("id", subscriberIds);
