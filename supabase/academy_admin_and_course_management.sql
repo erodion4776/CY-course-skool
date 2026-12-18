@@ -99,4 +99,4 @@ update public.profiles p set email=u.email from auth.users u where u.id=p.id and
 -- Allow visitors to subscribe, without exposing the subscriber list.
 grant insert on public.newsletter_subscribers to anon,authenticated;
 drop policy if exists "Public can subscribe to newsletter" on public.newsletter_subscribers;
-create policy "Public can subscribe to newsletter" on public.newsletter_subscribers for insert to anon,authenticated with check(status='subscribed' and email ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$');
+create policy "Public can subscribe to newsletter" on public.newsletter_subscribers for insert to anon,authenticated with check(status='subscribed' and email ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}$');
