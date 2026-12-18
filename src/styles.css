@@ -1611,3 +1611,38 @@ body { margin: 0; color: #f7f8fb; }
 .course-outcomes li{display:flex;align-items:flex-start;gap:10px;color:#c7c7ce;font-size:13px;line-height:1.7}
 .course-outcomes li svg{flex-shrink:0;color:var(--lime);margin-top:3px}
 .course-outcomes p{color:#aaa;font-size:13px;line-height:1.7}
+
+
+/* Creator Studio */
+.creator-page{max-width:1440px;margin:0 auto;padding:clamp(24px,5vw,64px);color:#f7f4ed}
+.creator-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;margin-bottom:30px}
+.creator-heading h1{font-size:clamp(2rem,5vw,3.5rem);margin:10px 0;color:#fff}
+.creator-heading p,.creator-help,.creator-submissions>p{color:#b9c5d5;line-height:1.7;max-width:720px}
+.creator-status{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(220,185,108,.45);border-radius:999px;color:#e9c879;font-size:12px;white-space:nowrap}
+.creator-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:24px;align-items:start}
+.creator-editor,.creator-submissions{padding:clamp(18px,3vw,30px);border:1px solid rgba(211,176,105,.25);border-radius:16px;background:#0e1b2e}
+.creator-editor h2,.creator-submissions h2{margin:0 0 8px;color:#f0d18d}
+.creator-editor form{display:grid;gap:15px;margin-top:20px}
+.creator-editor label{display:grid;gap:7px;color:#e6eaf0;font-size:13px}
+.creator-editor input,.creator-editor textarea,.creator-editor select,.creator-submission select,.creator-submission input{width:100%;min-width:0;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:#091321;color:#fff}
+.creator-editor input[type=file]{padding:10px}
+.creator-editor small{color:#aeb9c9;line-height:1.5}
+.creator-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.creator-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:8px}
+.creator-assets{display:grid;gap:7px;padding:12px;border-radius:9px;background:rgba(255,255,255,.04)}
+.creator-submissions{display:grid;gap:14px}
+.creator-submission{padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.025)}
+.creator-submission>div{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.creator-submission h3{margin:12px 0 5px;color:#fff}
+.creator-submission small{color:#aeb9c9}
+.creator-type{font-size:10px;letter-spacing:.12em;color:#d8bd83;font-weight:700}
+.creator-review-state{padding:5px 8px;border-radius:999px;background:#23334a;color:#d5dfeb;font-size:10px;text-transform:uppercase}
+.creator-review-state.state-approved{background:#173d31;color:#a9e2c7}
+.creator-review-state.state-rejected{background:#48252b;color:#f0b5bb}
+.creator-review-state.state-revision_requested{background:#4a3920;color:#f4d18a}
+.creator-review-note{font-size:12px;line-height:1.6;color:#f0d18d}
+.creator-submission .outline-btn{margin-top:12px}
+.table-file-link{display:block;margin-top:6px;color:#e8c779;background:none;border:0;text-decoration:underline;cursor:pointer;font-size:12px}
+.portal-heading-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.creator-layout{grid-template-columns:1fr}.creator-heading{flex-direction:column}.creator-form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.creator-page{padding:22px 14px}.creator-form-grid{grid-template-columns:1fr}.creator-actions{display:grid}.creator-actions button{width:100%;justify-content:center}.portal-heading-actions{width:100%}.portal-heading-actions a{flex:1;justify-content:center}}
