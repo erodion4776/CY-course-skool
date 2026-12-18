@@ -1431,3 +1431,54 @@ body { margin: 0; color: #f7f8fb; }
     touch-action: pan-x pan-y !important;
   }
 }
+
+
+
+/* New academy homepage pathways — retain the existing navy and gold identity */
+.academy-home .academy-hero .academy-founder-line{color:#d8dfeb;line-height:1.8;margin:18px 0 24px}
+.academy-home .academy-hero .academy-founder-line strong{display:inline-block;color:#f1d9a9;font-size:15px;margin-top:5px}
+.academy-home .academy-pillars{grid-template-columns:repeat(4,minmax(0,1fr))}
+.academy-home .academy-website-offer,
+.academy-home .academy-website-help,
+.academy-home .academy-ai-opportunities,
+.academy-home .academy-more-help{padding:76px clamp(20px,6vw,90px);position:relative}
+.academy-home .academy-website-offer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:40px;align-items:center;background:linear-gradient(125deg,#101d30,#0a1220);border-top:1px solid rgba(229,169,60,.18);border-bottom:1px solid rgba(229,169,60,.18)}
+.academy-home .academy-website-copy{max-width:760px}
+.academy-home .academy-website-copy h2,
+.academy-home .academy-website-help h2,
+.academy-home .academy-ai-opportunities h2,
+.academy-home .academy-more-help h2{font-size:clamp(30px,4vw,48px);line-height:1.12;margin:12px 0 18px;color:#f7f8fb}
+.academy-home .academy-website-copy h2 em,
+.academy-home .academy-website-help h2 em,
+.academy-home .academy-ai-opportunities h2 em{color:var(--academy-gold);font-style:normal}
+.academy-home .academy-website-copy>p,
+.academy-home .academy-website-help>p,
+.academy-home .academy-ai-opportunities>div>p,
+.academy-home .academy-more-help>p{max-width:720px;color:#b9c5d5;line-height:1.8}
+.academy-home .academy-website-art,
+.academy-home .academy-ai-mark{min-height:230px;border:1px solid rgba(229,169,60,.32);border-radius:12px;background:radial-gradient(circle at 50% 35%,rgba(229,169,60,.17),transparent 60%),linear-gradient(145deg,#172941,#0b1422);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--academy-gold);text-align:center}
+.academy-home .academy-website-art b,
+.academy-home .academy-ai-mark b{font-size:20px;letter-spacing:.08em;line-height:1.5;color:#f4e4c4}
+.academy-home .academy-website-art small{font-size:10px;letter-spacing:.13em;color:#aebdd0}
+.academy-home .academy-website-help{background:#0b1422;border-bottom:1px solid rgba(229,169,60,.14)}
+.academy-home .academy-website-help h2{font-size:clamp(28px,3.4vw,40px)}
+.academy-home .academy-service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 28px;max-width:850px}
+.academy-home .academy-service-list span{padding:14px 16px;border:1px solid rgba(229,169,60,.2);border-radius:8px;background:#101d2e;color:#d8e1ed;font-size:13px;line-height:1.5}
+.academy-home .academy-ai-opportunities{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:40px;align-items:center;background:linear-gradient(135deg,#0d1929,#101f33)}
+.academy-home .academy-upcoming-course{margin-top:26px;padding:22px;border-left:3px solid var(--academy-gold);background:rgba(255,255,255,.035)}
+.academy-home .academy-upcoming-course h3{font-size:22px;color:#f7f8fb;margin:10px 0}
+.academy-home .academy-upcoming-course p{color:#b9c5d5;line-height:1.7;margin:0}
+.academy-home .academy-more-help{text-align:center;background:#0a1220;border-top:1px solid rgba(229,169,60,.16)}
+.academy-home .academy-more-help>p{margin-left:auto;margin-right:auto}
+.academy-home .academy-link-pending{display:inline-block;margin-top:8px;padding:12px 18px;border:1px solid rgba(229,169,60,.35);border-radius:6px;color:#f1d9a9;font-size:13px}
+@media(max-width:760px){
+ .academy-home .academy-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .academy-home .academy-website-offer,
+ .academy-home .academy-ai-opportunities{grid-template-columns:minmax(0,1fr);gap:24px;padding:54px 20px!important}
+ .academy-home .academy-website-help,
+ .academy-home .academy-more-help{padding:54px 20px!important}
+ .academy-home .academy-website-art,
+ .academy-home .academy-ai-mark{min-height:175px}
+ .academy-home .academy-service-list{grid-template-columns:minmax(0,1fr);gap:9px}
+ .academy-home .academy-website-copy .academy-price-row{margin:22px 0}
+}
