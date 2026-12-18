@@ -37,7 +37,9 @@ function Home(){
   return()=>observer.disconnect();
  },[]);
 
- const featured=courses.find(c=>c.slug==="ai-digital-content-creation-masterclass")||courses.find(c=>c.featured);\n const correctionCourse=courses.find(c=>c.slug==="ai-video-correction-masterclass");\n const websiteCourse=courses.find(c=>c.slug==="build-it-with-ai-own-it-protect-it");
+ const featured=courses.find(c=>c.slug==="ai-digital-content-creation-masterclass")||courses.find(c=>c.featured);
+ const correctionCourse=courses.find(c=>c.slug==="ai-video-correction-masterclass");
+ const websiteCourse=courses.find(c=>c.slug==="build-it-with-ai-own-it-protect-it");
  const upcoming=[
   {title:"AI Movie Creation Masterclass",track:"creative",tag:"FILMMAKING",description:"Plan, create and edit engaging AI-powered films."},
   {title:"Stop Regenerating — Save AI Credits",track:"creative",tag:"SMART AI WORKFLOW",description:"Get better results from AI tools while wasting fewer credits."},
