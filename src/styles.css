@@ -1600,3 +1600,14 @@ body { margin: 0; color: #f7f8fb; }
 .academy-newsletter input{width:100%;padding:12px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#091321;color:#fff}
 .academy-newsletter form small{color:#c7d2e2;line-height:1.5}
 @media(max-width:700px){.academy-newsletter{grid-template-columns:1fr;margin:22px 14px;padding:22px}}
+
+
+/* Shared public course description layout */
+.course-intro-preview,.course-outcomes{margin:32px 0;padding:24px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02)}
+.course-intro-preview .section-kicker{display:block;margin-bottom:16px}
+.course-intro-placeholder{margin:0;padding:24px;color:#aaa;background:#0b0d14;border:1px dashed #454553;border-radius:6px;font-size:13px;line-height:1.7}
+.course-outcomes h2{font-size:22px;margin:0 0 16px}
+.course-outcomes ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.course-outcomes li{display:flex;align-items:flex-start;gap:10px;color:#c7c7ce;font-size:13px;line-height:1.7}
+.course-outcomes li svg{flex-shrink:0;color:var(--lime);margin-top:3px}
+.course-outcomes p{color:#aaa;font-size:13px;line-height:1.7}
