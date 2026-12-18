@@ -1482,3 +1482,33 @@ body { margin: 0; color: #f7f8fb; }
  .academy-home .academy-service-list{grid-template-columns:minmax(0,1fr);gap:9px}
  .academy-home .academy-website-copy .academy-price-row{margin:22px 0}
 }
+
+
+
+/* Admin course builder: clear, mobile-first editing controls */
+.admin-page .course-form{width:min(900px,96vw);max-height:92vh;overflow:auto;padding:26px;background:#0d1929;border:1px solid rgba(229,169,60,.28);border-radius:12px;color:#f7f8fb}
+.admin-page .course-form .modal-head p{margin:7px 0 0;color:#aebbd0;font-size:13px}
+.admin-page .course-form .form-grid{gap:16px}
+.admin-page .course-form label{display:flex;flex-direction:column;gap:8px;color:#e5eaf2;font-size:13px;font-weight:650}
+.admin-page .course-form input:not([type=checkbox]),.admin-page .course-form select,.admin-page .course-form textarea,.admin-page .lesson-editor input,.admin-page .lesson-editor textarea{width:100%;min-height:44px;padding:11px 13px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:#091321;color:#f7f8fb;font:inherit}
+.admin-page .course-form input[type=file],.admin-page .lesson-editor input[type=file]{padding:12px;background:#132238;border:1px dashed rgba(229,169,60,.45);border-radius:8px}
+.admin-page .course-form input:focus,.admin-page .course-form select:focus,.admin-page .course-form textarea:focus,.admin-page .lesson-editor input:focus,.admin-page .lesson-editor textarea:focus{outline:2px solid rgba(229,169,60,.55);outline-offset:1px}
+.admin-page .course-form .check-label{display:flex;flex-direction:row;align-items:center;gap:9px}
+.admin-page .course-form .check-label input{width:18px;height:18px;accent-color:#e5a93c}
+.admin-page .course-form small,.admin-page .lesson-editor small{display:block;color:#9eacc0;font-size:11px;font-weight:400;line-height:1.6}
+.admin-page .course-cover-preview{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.admin-page .course-cover-preview img{width:150px;height:92px;object-fit:cover;border-radius:7px;border:1px solid rgba(229,169,60,.35)}
+.admin-page .admin-help-note{padding:13px 15px;border-left:3px solid #e5a93c;background:#142238;color:#bac7d8;font-size:12px;line-height:1.65}
+.admin-page .lesson-editor{display:grid;gap:14px;margin:18px 0}
+.admin-page .lesson-editor label{display:grid;gap:7px;color:#e4eaf2;font-size:13px}
+.admin-page .lesson-editor .panel-heading{margin-bottom:0}
+.admin-page .lesson-editor .primary-btn{justify-self:start}
+.admin-page .admin-sidebar button{white-space:normal;text-align:left}
+@media(max-width:760px){
+ .admin-page .course-form{width:100%;max-height:96vh;padding:18px 14px;border-radius:12px 12px 0 0}
+ .admin-page .course-form .form-grid{grid-template-columns:minmax(0,1fr)}
+ .admin-page .course-form .form-grid .wide{grid-column:1}
+ .admin-page .course-form .form-actions{position:sticky;bottom:-18px;padding:14px 0 4px;background:#0d1929}
+ .admin-page .lesson-editor{padding:16px}
+ .admin-page .lesson-editor .panel-heading{align-items:flex-start;gap:10px}
+}
