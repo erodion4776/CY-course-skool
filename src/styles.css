@@ -1526,3 +1526,17 @@ body { margin: 0; color: #f7f8fb; }
 .course-promo input{flex:1;min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.17);border-radius:6px;background:#091321;color:#fff}
 .course-promo button{padding:0 15px;border:1px solid rgba(229,169,60,.6);border-radius:6px;background:rgba(229,169,60,.12);color:#f4dcae;font-weight:700}
 .course-promo small{display:block;margin-top:8px;color:#b8c5d7;font-size:11px;line-height:1.5}
+
+
+/* Skool-style classroom enhancements */
+.classroom-welcome,.classroom-prompts{background:rgba(255,255,255,.035);border:1px solid rgba(211,176,105,.22);border-radius:18px;padding:clamp(18px,3vw,30px);margin:0 0 24px}
+.classroom-welcome h1,.classroom-prompts h2{margin:8px 0 12px}
+.classroom-welcome p{line-height:1.75;color:var(--muted,#b7b4bd)}
+.classroom-welcome ul{padding-left:22px;line-height:1.9}
+.classroom-welcome .video-frame{margin:18px 0}
+.classroom-prompts article{border-top:1px solid rgba(255,255,255,.1);padding:18px 0}
+.classroom-prompts pre{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;line-height:1.65;font:inherit;color:inherit}
+.classroom-prompts .outline-btn{cursor:pointer}
+.lesson-row>span{flex:1;min-width:0}
+.lesson-row button{cursor:pointer}
+@media(max-width:760px){.classroom-welcome,.classroom-prompts{padding:16px;margin-bottom:16px}.classroom-prompts pre{font-size:13px}.lesson-row{flex-wrap:wrap}.lesson-row>span{flex-basis:100%}}
