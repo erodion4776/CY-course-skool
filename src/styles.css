@@ -1518,3 +1518,11 @@ body { margin: 0; color: #f7f8fb; }
 .admin-page .module-create input{flex:1;min-width:0;min-height:42px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:#091321;color:#fff}
 .admin-page .module-create button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:600px){.admin-page .module-create{align-items:stretch;flex-direction:column}.admin-page .module-create button{width:100%;justify-content:center}}
+
+
+.course-promo{margin:18px 0;padding:14px;border:1px solid rgba(229,169,60,.22);border-radius:8px;background:#101d2e}
+.course-promo>label{display:block;margin-bottom:9px;color:#e6d3ad;font-size:12px;font-weight:700}
+.course-promo>div{display:flex;gap:8px}
+.course-promo input{flex:1;min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.17);border-radius:6px;background:#091321;color:#fff}
+.course-promo button{padding:0 15px;border:1px solid rgba(229,169,60,.6);border-radius:6px;background:rgba(229,169,60,.12);color:#f4dcae;font-weight:700}
+.course-promo small{display:block;margin-top:8px;color:#b8c5d7;font-size:11px;line-height:1.5}
