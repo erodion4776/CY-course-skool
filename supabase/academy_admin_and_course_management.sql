@@ -95,3 +95,8 @@ create policy "Students read prompts for accessible courses" on public.course_pr
 drop policy if exists "Enrolled students read private course media" on storage.objects;
 create policy "Enrolled students read private course media" on storage.objects for select to authenticated using (bucket_id='course-private-media' and (exists(select 1 from public.enrollments e where e.user_id=(select auth.uid()) and e.status='active' and (storage.foldername(objects.name))[1]=e.course_id::text) or exists(select 1 from public.academy_subscriptions s where s.user_id=(select auth.uid()) and s.status='active' and (s.ends_at is null or s.ends_at>now()))));
 update public.profiles p set email=u.email from auth.users u where u.id=p.id and coalesce(p.email,'')='';
+
+-- Allow visitors to subscribe, without exposing the subscriber list.
+grant insert on public.newsletter_subscribers to anon,authenticated;
+drop policy if exists "Public can subscribe to newsletter" on public.newsletter_subscribers;
+create policy "Public can subscribe to newsletter" on public.newsletter_subscribers for insert to anon,authenticated with check(status='subscribed' and email ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$');
