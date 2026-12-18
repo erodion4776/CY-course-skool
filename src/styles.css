@@ -1512,3 +1512,9 @@ body { margin: 0; color: #f7f8fb; }
  .admin-page .lesson-editor{padding:16px}
  .admin-page .lesson-editor .panel-heading{align-items:flex-start;gap:10px}
 }
+
+
+.admin-page .module-create{display:flex;gap:10px;align-items:center;margin:14px 0 18px}
+.admin-page .module-create input{flex:1;min-width:0;min-height:42px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:#091321;color:#fff}
+.admin-page .module-create button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.admin-page .module-create{align-items:stretch;flex-direction:column}.admin-page .module-create button{width:100%;justify-content:center}}
