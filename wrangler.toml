@@ -1,0 +1,7 @@
+name = "cyazor-r2-course-videos"
+main = "workers/r2-course-videos/index.ts"
+compatibility_date = "2026-12-19"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "https://cyskool.netlify.app,http://localhost:5173"
