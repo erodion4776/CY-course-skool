@@ -267,7 +267,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
   const parts=Array.from(completed.entries()).sort((a,b)=>a[0]-b[0]).map(([PartNumber,ETag])=>({PartNumber,ETag}));
   if(parts.length!==totalParts)throw new Error("The video is not complete yet. All parts must be verified before saving.");
   let result:any=null;
-  try{result=await call({action:"complete",key:session.key,uploadId:session.uploadId,parts);}
+  try{result=await call({action:"complete",key:session.key,uploadId:session.uploadId,parts});}
   catch(completeError:any){
    const completedCheck=await call({action:"check-object",key:session.key});
    if(completedCheck?.exists)result={videoUrl:"r2://"+session.key};
