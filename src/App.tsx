@@ -265,8 +265,9 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
   const uploadedBytes=()=>{let total=0;for(const part of completed.values())total+=part.size;return total;};
   let offset=uploadedBytes();
   let partNumber=completed.size?Math.max(...completed.keys())+1:1;
-  // If resuming a partly completed 32 MiB upload on a mobile connection,
-  // use smaller 8 MiB pieces for the remainder. Existing R2 parts stay intact.
+  // Keep the first parts at 8 MiB, but permanently step down to 6 MiB
+  // and then 5 MiB when a mobile/network transfer repeatedly fails.
+  // S3-compatible multipart uploads require every non-final part to be >= 5 MiB.
   let preferredPartSize=completed.size?8*1024*1024:defaultPartSize;
   const updateProgress=()=>{
    const percent=Math.min(99,Math.floor(uploadedBytes()/file.size*100));
@@ -279,9 +280,11 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
    if(cancelUploadRequested.current)throw new Error("UPLOAD_CANCELLED: Upload cancelled. Confirmed parts are preserved; select the same video later to resume.");
    if(completed.has(partNumber)){offset+=completed.get(partNumber)!.size;partNumber++;continue;}
    const remaining=file.size-offset;
-   const candidates=preferredPartSize===defaultPartSize
-    ?[defaultPartSize]
-    :[preferredPartSize,defaultPartSize];
+   const candidates=preferredPartSize>=defaultPartSize
+    ?[defaultPartSize,defaultPartSize,6*1024*1024,5*1024*1024]
+    :preferredPartSize>5*1024*1024
+     ?[preferredPartSize,preferredPartSize,5*1024*1024]
+     :[5*1024*1024];
    let partDone=false,lastError:any=null;
    for(let attempt=0;attempt<10&&!partDone;attempt++){
     const chunkSize=Math.min(candidates[Math.min(attempt,candidates.length-1)],remaining);
