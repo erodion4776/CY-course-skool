@@ -14,10 +14,10 @@ async function compressVideoForFreePlan(file:File,onProgress:(percent:number)=>v
  if(file.size<=49*1024*1024)return file;
  if(typeof MediaRecorder==="undefined")throw new Error("This browser cannot compress video automatically. Please use a recent version of Chrome on Android or desktop.");
  const video=document.createElement("video");video.muted=false;video.playsInline=true;video.preload="auto";
- const sourceUrl=URL.createObjectURL(file);video.src=sourceUrl;
+ const sourceUrl=URL.createObjectURL(file);
  const cleanup=()=>{video.pause();video.removeAttribute("src");video.load();URL.revokeObjectURL(sourceUrl);};
  try{
-  await new Promise<void>((resolve,reject)=>{video.onloadedmetadata=()=>resolve();video.onerror=()=>reject(new Error("This video format could not be opened for compression. Try MP4 (H.264)."));});
+  const metadataReady=new Promise<void>((resolve,reject)=>{video.onloadedmetadata=()=>resolve();video.onerror=()=>reject(new Error("This video format could not be opened for compression. Try MP4 (H.264)."));});video.src=sourceUrl;await metadataReady;
   const duration=video.duration;if(!Number.isFinite(duration)||duration<=0)throw new Error("The video duration could not be read.");
   const sourceStream=(video as any).captureStream?.()||(video as any).mozCaptureStream?.();
   if(!sourceStream)throw new Error("This browser does not support capturing video audio for compression. Please use Chrome.");
@@ -34,9 +34,9 @@ async function compressVideoForFreePlan(file:File,onProgress:(percent:number)=>v
   const chunks:BlobPart[]=[];
   const result=new Promise<Blob>((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onerror=()=>reject(new Error("Video compression failed. Try a shorter video or a smaller source file."));recorder.onstop=()=>resolve(new Blob(chunks,{type:mimeType}));});
   let drawing=true;const draw=()=>{if(!drawing)return;try{context.drawImage(video,0,0,canvas.width,canvas.height);}catch{}onProgress(Math.min(99,Math.round((video.currentTime/duration)*100)));if(!video.ended)requestAnimationFrame(draw);};
-  recorder.start(1000);draw();
-  await video.play();
-  await new Promise<void>((resolve,reject)=>{video.onended=()=>resolve();video.onerror=()=>reject(new Error("The video stopped before compression finished."));});
+  const playbackFinished=new Promise<void>((resolve,reject)=>{video.onended=()=>resolve();video.onerror=()=>reject(new Error("The video stopped before compression finished."));});
+  await video.play();recorder.start(1000);draw();
+  await playbackFinished;
   drawing=false;if(recorder.state!=="inactive")recorder.stop();
   const blob=await result;
   if(blob.size>49*1024*1024)throw new Error("The compressed video is still over 49 MB. Try a shorter video or reduce its resolution before uploading.");
