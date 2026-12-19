@@ -217,8 +217,14 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
   if(saved){try{const parsed=JSON.parse(saved);if(parsed?.key&&parsed?.uploadId)session=parsed;}catch{localStorage.removeItem(resumeKey);}}
   let confirmed:any[]=[];
   if(session){
-   const existing=await call({action:"list-parts",key:session.key,uploadId:session.uploadId});
-   confirmed=Array.isArray(existing.parts)?existing.parts:[];
+   try{
+    const existing=await call({action:"list-parts",key:session.key,uploadId:session.uploadId});
+    confirmed=Array.isArray(existing.parts)?existing.parts:[];
+   }catch(listError:any){
+    const completedCheck=await call({action:"check-object",key:session.key});
+    if(completedCheck?.exists){localStorage.removeItem(resumeKey);setUploadProgress(100);setNotice("Video upload was already completed and verified in private Cloudflare storage.");return "r2://"+session.key;}
+    throw listError;
+   }
   }else{
    session=await call({action:"create",courseId,filename:file.name,contentType,size:file.size});
    if(!session?.key||!session?.uploadId)throw new Error("The video storage service did not create a valid upload session.");
@@ -260,7 +266,13 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
   }
   const parts=Array.from(completed.entries()).sort((a,b)=>a[0]-b[0]).map(([PartNumber,ETag])=>({PartNumber,ETag}));
   if(parts.length!==totalParts)throw new Error("The video is not complete yet. All parts must be verified before saving.");
-  const result=await call({action:"complete",key:session.key,uploadId:session.uploadId,parts});
+  let result:any=null;
+  try{result=await call({action:"complete",key:session.key,uploadId:session.uploadId,parts);}
+  catch(completeError:any){
+   const completedCheck=await call({action:"check-object",key:session.key});
+   if(completedCheck?.exists)result={videoUrl:"r2://"+session.key};
+   else throw completeError;
+  }
   if(!result?.videoUrl)throw new Error("Cloudflare did not confirm the completed video.");
   localStorage.removeItem(resumeKey);
   setUploadProgress(100);
