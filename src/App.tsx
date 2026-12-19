@@ -248,10 +248,13 @@ function DigitalProductManager(){const[rows,setRows]=useState<any[]>([]),[editin
   setNotice(addingMainVideo?"Saved successfully. Course details and main video are now attached to the course.":"Course details saved successfully.");
   await load();
  }catch(err:any){
-  const message=err?.message||err?.details||String(err)||"Unknown error. Please try again.";
-  setNotice(courseSaved
+  console.error("[Academy course save]",{stage:saveStage,courseSaved,error:err});
+  const message=err?.message||err?.details||err?.hint||String(err)||"Unknown error. Please try again.";
+  const visibleError=courseSaved
    ?"Course details were saved, but the process stopped while "+saveStage+": "+message
-   :"Save failed while "+saveStage+": "+message);
+   :"Save failed while "+saveStage+": "+message;
+  setNotice(visibleError);
+  window.alert(visibleError);
  }finally{
   setBusy(false);
  }
