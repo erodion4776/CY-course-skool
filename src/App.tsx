@@ -206,7 +206,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
  if(!supabase)throw new Error("The Academy connection is unavailable.");
  if(file.size>1024*1024*1024)throw new Error("This video is larger than the 1 GB upload limit.");
  const contentType=videoAssetMime(file);
- const partSize=5*1024*1024;
+ const partSize=32*1024*1024;
  const totalParts=Math.ceil(file.size/partSize);
  const fingerprint=[courseId,file.name,file.size,file.lastModified].join(":");
  const resumeKey="cyaz-r2-upload:"+fingerprint;
