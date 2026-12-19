@@ -220,7 +220,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
   endpoint.searchParams.set("key",key);
   endpoint.searchParams.set("uploadId",uploadId);
   endpoint.searchParams.set("partNumber",String(partNumber));
-  const response=await fetch(endpoint.toString(),{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",headers:{apikey:supabaseAnonKey,"content-type":"text/plain"},body:new Blob([adminSession.access_token+"\\n",chunk])});
+  const response=await fetch(endpoint.toString(),{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",headers:{apikey:supabaseAnonKey,"content-type":"text/plain"},body:new Blob([adminSession.access_token+"\n",chunk])});
   const raw=await response.text();
   let data:any={};try{data=raw?JSON.parse(raw):{};}catch{}
   if(!response.ok)throw new Error("Academy upload relay returned HTTP "+response.status+(data?.error?": "+data.error:(raw?": "+raw.slice(0,240):"")));
