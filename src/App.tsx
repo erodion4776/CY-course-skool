@@ -206,8 +206,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
  if(!supabase)throw new Error("The Academy connection is unavailable.");
  if(file.size>1024*1024*1024)throw new Error("This video is larger than the 1 GB upload limit.");
  const contentType=videoAssetMime(file);
- const partSize=32*1024*1024;
- const totalParts=Math.ceil(file.size/partSize);
+ const defaultPartSize=32*1024*1024;
  const fingerprint=[courseId,file.name,file.size,file.lastModified].join(":");
  const resumeKey="cyaz-r2-upload:"+fingerprint;
  const call=async(body:any)=>{const{data,error}=await supabase!.functions.invoke("r2-course-videos",{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;};
@@ -230,57 +229,79 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
    if(!session?.key||!session?.uploadId)throw new Error("The video storage service did not create a valid upload session.");
    localStorage.setItem(resumeKey,JSON.stringify({key:session.key,uploadId:session.uploadId,filename:file.name,size:file.size,lastModified:file.lastModified,courseId}));
   }
-  const completed=new Map<number,string>();
-  for(const part of confirmed){const n=Number(part.PartNumber),etag=String(part.ETag||"");if(Number.isInteger(n)&&n>=1&&n<=totalParts&&etag)completed.set(n,etag);}
-  const uploadedBytes=()=>{let total=0;for(const n of completed.keys())total+=Math.min(partSize,file.size-(n-1)*partSize);return total;};
-  setUploadProgress(Math.min(99,Math.floor(uploadedBytes()/file.size*100)));
-  for(let partNumber=1;partNumber<=totalParts;partNumber++){
-   if(completed.has(partNumber))continue;
-   const from=(partNumber-1)*partSize,to=Math.min(from+partSize,file.size),chunk=file.slice(from,to);
-   let lastError:any=null;
-   for(let attempt=0;attempt<6;attempt++){
+  const completed=new Map<number,{etag:string,size:number}>();
+  for(const part of confirmed){
+   const n=Number(part.PartNumber),etag=String(part.ETag||""),size=Number(part.Size||0);
+   if(Number.isInteger(n)&&n>=1&&etag&&size>0)completed.set(n,{etag,size});
+  }
+  const uploadedBytes=()=>{let total=0;for(const part of completed.values())total+=part.size;return total;};
+  let offset=uploadedBytes();
+  let partNumber=completed.size?Math.max(...completed.keys())+1:1;
+  // If resuming a partly completed 32 MiB upload on a mobile connection,
+  // use smaller 8 MiB pieces for the remainder. Existing R2 parts stay intact.
+  let preferredPartSize=completed.size?8*1024*1024:defaultPartSize;
+  const updateProgress=()=>{
+   const percent=Math.min(99,Math.floor(uploadedBytes()/file.size*100));
+   setUploadProgress(percent);
+   setNotice("Secure direct upload: "+percent+"% ("+(uploadedBytes()/1024/1024).toFixed(1)+" MB of "+(file.size/1024/1024).toFixed(1)+" MB). Confirmed parts are saved and can be resumed.");
+  };
+  updateProgress();
+  while(offset<file.size){
+   if(completed.has(partNumber)){offset+=completed.get(partNumber)!.size;partNumber++;continue;}
+   const remaining=file.size-offset;
+   const candidates=preferredPartSize===defaultPartSize
+    ?[32,16,8,5].map(m=>m*1024*1024)
+    :[preferredPartSize,5*1024*1024];
+   let partDone=false,lastError:any=null;
+   for(let attempt=0;attempt<6&&!partDone;attempt++){
+    const chunkSize=Math.min(candidates[Math.min(attempt,candidates.length-1)],remaining);
+    const chunk=file.slice(offset,offset+chunkSize);
     try{
      const signed=await call({action:"sign-part",key:session.key,uploadId:session.uploadId,partNumber});
      if(!signed?.url)throw new Error("The secure upload service did not provide a temporary upload link.");
      const controller=new AbortController();
-     const timeout=window.setTimeout(()=>controller.abort(),180000);
+     const timeout=window.setTimeout(()=>controller.abort(),300000);
      let response:Response;
      try{response=await fetch(signed.url,{method:"PUT",mode:"cors",credentials:"omit",cache:"no-store",body:chunk,signal:controller.signal});}
      finally{window.clearTimeout(timeout);}
      if(!response.ok){const detail=await response.text().catch(()=>"");throw new Error("Cloudflare R2 returned HTTP "+response.status+(detail?": "+detail.slice(0,240):""));}
      let etag=response.headers.get("ETag")||response.headers.get("etag")||"";
-     if(!etag){const check=await call({action:"list-parts",key:session.key,uploadId:session.uploadId});const found=(check.parts||[]).find((p:any)=>Number(p.PartNumber)===partNumber);etag=String(found?.ETag||"");}
-     if(!etag)throw new Error("The uploaded part could not be verified by Cloudflare. It will be checked again before retrying.");
-     completed.set(partNumber,etag);
-     lastError=null;
-     const percent=Math.min(99,Math.floor(uploadedBytes()/file.size*100));
-     setUploadProgress(percent);
-     setNotice("Secure direct upload: "+percent+"% ("+(uploadedBytes()/1024/1024).toFixed(1)+" MB of "+(file.size/1024/1024).toFixed(1)+" MB). Completed parts are saved and can be resumed.");
-     break;
+     let actualSize=chunkSize;
+     if(!etag){
+      const check=await call({action:"list-parts",key:session.key,uploadId:session.uploadId});
+      const found=(check.parts||[]).find((p:any)=>Number(p.PartNumber)===partNumber);
+      etag=String(found?.ETag||"");actualSize=Number(found?.Size||chunkSize);
+     }
+     if(!etag)throw new Error("Cloudflare did not confirm the uploaded part.");
+     completed.set(partNumber,{etag,size:actualSize});
+     offset+=actualSize;
+     preferredPartSize=chunkSize;
+     partDone=true;lastError=null;updateProgress();
     }catch(err:any){
      lastError=err;
-     // A PUT can reach R2 even if the browser loses the response. Reconcile before retrying.
+     // Reconcile after uncertain responses so a completed R2 PUT is never repeated.
      try{
       const check=await call({action:"list-parts",key:session.key,uploadId:session.uploadId});
       const found=(check.parts||[]).find((p:any)=>Number(p.PartNumber)===partNumber);
       if(found?.ETag){
-       completed.set(partNumber,String(found.ETag));
-       lastError=null;
-       const percent=Math.min(99,Math.floor(uploadedBytes()/file.size*100));
-       setUploadProgress(percent);
-       setNotice("Cloudflare confirmed video part "+partNumber+". Continuing upload ("+percent+"%).");
-       break;
+       const actualSize=Number(found.Size||chunkSize);
+       completed.set(partNumber,{etag:String(found.ETag),size:actualSize});
+       offset+=actualSize;preferredPartSize=actualSize;partDone=true;lastError=null;updateProgress();
       }
      }catch(reconcileError:any){
       lastError=new Error((err?.message||"Part upload failed.")+" Progress check: "+(reconcileError?.message||"could not contact Cloudflare."));
      }
-     if(attempt<5){setNotice("Connection interrupted on video part "+partNumber+". Checking saved progress and retrying ("+(attempt+1)+"/5)…");await new Promise(resolve=>setTimeout(resolve,[2000,5000,10000,20000,30000][attempt]));}
+     if(!partDone&&attempt<5){
+      setNotice("Video part "+partNumber+" is being retried with a smaller transfer size if needed ("+(attempt+1)+"/6). Confirmed parts are preserved.");
+      await new Promise(resolve=>setTimeout(resolve,[2000,5000,10000,15000,20000][Math.min(attempt,4)]));
+     }
     }
    }
-   if(lastError)throw new Error("Video part "+partNumber+" could not be confirmed after 6 attempts. Your completed parts are preserved. Select the same video again to resume; do not delete the saved upload.");
+   if(!partDone)throw new Error("Video part "+partNumber+" could not be confirmed after 6 attempts. Last error: "+(lastError?.message||String(lastError))+". Confirmed parts are preserved. Select the same video again to resume.");
+   partNumber++;
   }
-  const parts=Array.from(completed.entries()).sort((a,b)=>a[0]-b[0]).map(([PartNumber,ETag])=>({PartNumber,ETag}));
-  if(parts.length!==totalParts)throw new Error("The video is not complete yet. All parts must be verified before saving.");
+  const parts=Array.from(completed.entries()).sort((a,b)=>a[0]-b[0]).map(([PartNumber,part])=>({PartNumber,ETag:part.etag}));
+  if(offset!==file.size||parts.length!==completed.size)throw new Error("The video is not complete yet. All parts must be verified before saving.");
   let result:any=null;
   try{result=await call({action:"complete",key:session.key,uploadId:session.uploadId,parts});}
   catch(completeError:any){
