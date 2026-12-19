@@ -206,9 +206,9 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
  if(!supabase)throw new Error("The Academy connection is unavailable.");
  if(file.size>1024*1024*1024)throw new Error("This video is larger than the 1 GB upload limit.");
  const contentType=videoAssetMime(file);
- const partSize=32*1024*1024;
+ const partSize=8*1024*1024;
  const totalParts=Math.ceil(file.size/partSize);
- const fingerprint=[courseId,file.name,file.size,file.lastModified].join(":");
+ const fingerprint=[courseId,file.name,file.size,file.lastModified,"8MiB"].join(":");
  const resumeKey="cyaz-r2-upload:"+fingerprint;
  const call=async(body:any)=>{const{data,error}=await supabase!.functions.invoke("r2-course-videos",{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;};
  let session:any=null;
@@ -259,10 +259,26 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
      break;
     }catch(err:any){
      lastError=err;
-     if(attempt<5){setNotice("Connection interrupted on video part "+partNumber+". Checking saved progress and retrying ("+(attempt+1)+"/5)…");await new Promise(resolve=>setTimeout(resolve,[2000,5000,10000,20000,30000][attempt]));}
+     // The PUT may reach R2 even when the browser loses its response.
+     // Check R2 before retrying to avoid uploading a confirmed part again.
+     try{
+      const check=await call({action:"list-parts",key:session.key,uploadId:session.uploadId});
+      const found=(check.parts||[]).find((p:any)=>Number(p.PartNumber)===partNumber);
+      if(found?.ETag){
+       completed.set(partNumber,String(found.ETag));
+       lastError=null;
+       const percent=Math.min(99,Math.floor(uploadedBytes()/file.size*100));
+       setUploadProgress(percent);
+       setNotice("Cloudflare confirmed video part "+partNumber+". Continuing upload ("+percent+"%).");
+       break;
+      }
+     }catch(reconcileError:any){
+      lastError=new Error((err?.message||"Part upload failed.")+" Progress check: "+(reconcileError?.message||"could not contact Cloudflare."));
+     }
+     if(attempt<5){setNotice("Video part "+partNumber+" was not confirmed. Checking saved progress and retrying ("+(attempt+1)+"/5)…");await new Promise(resolve=>setTimeout(resolve,[2000,5000,10000,20000,30000][attempt]));}
     }
    }
-   if(lastError)throw new Error("Video part "+partNumber+" could not be confirmed after 6 attempts. Your completed parts are preserved. Select the same video again to resume; do not delete the saved upload.");
+   if(lastError)throw new Error("Video part "+partNumber+" could not be confirmed after 6 attempts. Last error: "+(lastError?.message||String(lastError))+". Confirmed parts are preserved. Select the same video again to resume.");
   }
   const parts=Array.from(completed.entries()).sort((a,b)=>a[0]-b[0]).map(([PartNumber,ETag])=>({PartNumber,ETag}));
   if(parts.length!==totalParts)throw new Error("The video is not complete yet. All parts must be verified before saving.");
