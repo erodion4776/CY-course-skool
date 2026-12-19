@@ -1,4 +1,4 @@
-name = "cyazor-r2-course-videos"
+name = "cy-course-skool"
 main = "workers/r2-course-videos/index.ts"
 compatibility_date = "2026-12-19"
 compatibility_flags = ["nodejs_compat"]
