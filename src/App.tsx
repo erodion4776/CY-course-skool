@@ -225,7 +225,7 @@ function DigitalProductManager(){const[rows,setRows]=useState<any[]>([]),[editin
     if(error)throw new Error("Video uploaded, but its course module could not be created: "+error.message);
     moduleId=newModule.id;
    }
-   const{error:lessonError}=await supabase.from("lessons").insert({module_id:moduleId,title:preparedMainVideo.name.replace(/\\.[^.]+$/,"")||saved.title,description:"Main course video",content:"",video_url:videoUrl,position:0,is_preview:false});
+   const{error:lessonError}=await supabase.from("lessons").insert({module_id:moduleId,title:preparedMainVideo.name.replace(/\.[^.]+$/,"")||saved.title,description:"Main course video",content:"",video_url:videoUrl,position:0,is_preview:false});
    if(lessonError)throw new Error("Video uploaded, but its lesson record could not be saved: "+lessonError.message);
    setMainVideoFile(null);
   }
