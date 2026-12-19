@@ -212,6 +212,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
  const resumeKey="cyaz-r2-upload:"+fingerprint;
  const call=async(body:any)=>{const{data,error}=await supabase!.functions.invoke("r2-course-videos",{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;};
  const waitForNetwork=async()=>{while(typeof navigator!=="undefined"&&!navigator.onLine){if(cancelUploadRequested.current)throw new Error("UPLOAD_CANCELLED: Upload cancelled. Confirmed parts are preserved; select the same video later to resume.");setNotice("Network connection lost. Your confirmed video parts are safe. Waiting for the connection to return…");await new Promise<void>(resolve=>{let timer:number;const done=()=>{window.clearInterval(timer);window.removeEventListener("online",done);resolve();};timer=window.setInterval(()=>{if(navigator.onLine||cancelUploadRequested.current)done();},2000);window.addEventListener("online",done,{once:true});});}if(cancelUploadRequested.current)throw new Error("UPLOAD_CANCELLED: Upload cancelled. Confirmed parts are preserved; select the same video later to resume.");};
+ const waitBeforeRetry=async(ms:number)=>{await new Promise<void>((resolve,reject)=>{const started=Date.now();const timer=window.setInterval(()=>{if(cancelUploadRequested.current){window.clearInterval(timer);reject(new Error("UPLOAD_CANCELLED: Upload cancelled. Confirmed parts are preserved; select the same video later to resume."));}else if(Date.now()-started>=ms){window.clearInterval(timer);resolve();}},250);});};
  let session:any=null;
  try{
   const saved=localStorage.getItem(resumeKey);
@@ -300,7 +301,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
       await waitForNetwork();
       const delays=[2000,5000,10000,20000,30000,45000,60000,60000,60000];
       setNotice("Connection or transfer interrupted on video part "+partNumber+". Retrying safely ("+(attempt+1)+"/10). Confirmed parts are preserved; smaller chunks are used where possible.");
-      await new Promise(resolve=>setTimeout(resolve,delays[Math.min(attempt,delays.length-1)]));
+      await waitBeforeRetry(delays[Math.min(attempt,delays.length-1)]);
       await waitForNetwork();
      }
     }
