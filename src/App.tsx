@@ -211,6 +211,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
  const fingerprint=[courseId,file.name,file.size,file.lastModified].join(":");
  const resumeKey="cyaz-r2-upload:"+fingerprint;
  const call=async(body:any)=>{const{data,error}=await supabase!.functions.invoke("r2-course-videos",{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;};
+ const waitForNetwork=async()=>{while(typeof navigator!=="undefined"&&!navigator.onLine){if(cancelUploadRequested.current)throw new Error("UPLOAD_CANCELLED: Upload cancelled. Confirmed parts are preserved; select the same video later to resume.");setNotice("Network connection lost. Your confirmed video parts are safe. Waiting for the connection to return…");await new Promise<void>(resolve=>{let timer:number;const done=()=>{window.clearInterval(timer);window.removeEventListener("online",done);resolve();};timer=window.setInterval(()=>{if(navigator.onLine||cancelUploadRequested.current)done();},2000);window.addEventListener("online",done,{once:true});});}if(cancelUploadRequested.current)throw new Error("UPLOAD_CANCELLED: Upload cancelled. Confirmed parts are preserved; select the same video later to resume.");};
  let session:any=null;
  try{
   const saved=localStorage.getItem(resumeKey);
@@ -255,7 +256,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
     ?[32,16,8].map(m=>m*1024*1024)
     :[preferredPartSize,8*1024*1024];
    let partDone=false,lastError:any=null;
-   for(let attempt=0;attempt<6&&!partDone;attempt++){
+   for(let attempt=0;attempt<10&&!partDone;attempt++){
     const chunkSize=Math.min(candidates[Math.min(attempt,candidates.length-1)],remaining);
     const chunk=file.slice(offset,offset+chunkSize);
     try{
@@ -295,13 +296,16 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
      }catch(reconcileError:any){
       lastError=new Error((err?.message||"Part upload failed.")+" Progress check: "+(reconcileError?.message||"could not contact Cloudflare."));
      }
-     if(!partDone&&attempt<5){
-      setNotice("Video part "+partNumber+" is being retried with a smaller transfer size if needed ("+(attempt+1)+"/6). Confirmed parts are preserved.");
-      await new Promise(resolve=>setTimeout(resolve,[2000,5000,10000,15000,20000][Math.min(attempt,4)]));
+     if(!partDone&&attempt<9){
+      await waitForNetwork();
+      const delays=[2000,5000,10000,20000,30000,45000,60000,60000,60000];
+      setNotice("Connection or transfer interrupted on video part "+partNumber+". Retrying safely ("+(attempt+1)+"/10). Confirmed parts are preserved; smaller chunks are used where possible.");
+      await new Promise(resolve=>setTimeout(resolve,delays[Math.min(attempt,delays.length-1)]));
+      await waitForNetwork();
      }
     }
    }
-   if(!partDone)throw new Error("Video part "+partNumber+" could not be confirmed after 6 attempts. Last error: "+(lastError?.message||String(lastError))+". Confirmed parts are preserved. Select the same video again to resume.");
+   if(!partDone)throw new Error("Video part "+partNumber+" could not be confirmed after 10 attempts. Last error: "+(lastError?.message||String(lastError))+". Confirmed parts are preserved. Select the same video again to resume.");
    partNumber++;
   }
   const parts=Array.from(completed.entries()).sort((a,b)=>a[0]-b[0]).map(([PartNumber,part])=>({PartNumber,ETag:part.etag}));
