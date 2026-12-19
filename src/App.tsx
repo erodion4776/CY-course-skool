@@ -206,11 +206,27 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
  if(!supabase)throw new Error("The Academy connection is unavailable.");
  if(file.size>1024*1024*1024)throw new Error("This video is larger than the 1 GB upload limit.");
  const contentType=videoAssetMime(file);
- const partSize=8*1024*1024;
+ const partSize=5*1024*1024;
  const totalParts=Math.ceil(file.size/partSize);
- const fingerprint=[courseId,file.name,file.size,file.lastModified,"8MiB"].join(":");
+ const fingerprint=[courseId,file.name,file.size,file.lastModified,"5MiB-relay"].join(":");
  const resumeKey="cyaz-r2-upload:"+fingerprint;
  const call=async(body:any)=>{const{data,error}=await supabase!.functions.invoke("r2-course-videos",{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;};
+ const {data:{session:adminSession},error:sessionError}=await supabase.auth.getSession();
+ if(sessionError)throw sessionError;
+ if(!adminSession?.access_token)throw new Error("Your admin session has expired. Sign in again before uploading.");
+ const relayPart=async(key:string,uploadId:string,partNumber:number,chunk:Blob)=>{
+  const endpoint=new URL(supabaseUrl+"/functions/v1/r2-course-videos");
+  endpoint.searchParams.set("action","upload-part");
+  endpoint.searchParams.set("key",key);
+  endpoint.searchParams.set("uploadId",uploadId);
+  endpoint.searchParams.set("partNumber",String(partNumber));
+  const response=await fetch(endpoint.toString(),{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",headers:{apikey:supabaseAnonKey,"content-type":"text/plain"},body:new Blob([adminSession.access_token+"\\n",chunk])});
+  const raw=await response.text();
+  let data:any={};try{data=raw?JSON.parse(raw):{};}catch{}
+  if(!response.ok)throw new Error("Academy upload relay returned HTTP "+response.status+(data?.error?": "+data.error:(raw?": "+raw.slice(0,240):"")));
+  if(!data?.ETag)throw new Error("The Academy upload relay did not confirm the video part.");
+  return String(data.ETag);
+ };
  let session:any=null;
  try{
   const saved=localStorage.getItem(resumeKey);
@@ -240,16 +256,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
    let lastError:any=null;
    for(let attempt=0;attempt<6;attempt++){
     try{
-     const signed=await call({action:"sign-part",key:session.key,uploadId:session.uploadId,partNumber});
-     if(!signed?.url)throw new Error("The secure upload service did not provide a temporary upload link.");
-     const controller=new AbortController();
-     const timeout=window.setTimeout(()=>controller.abort(),180000);
-     let response:Response;
-     try{response=await fetch(signed.url,{method:"PUT",mode:"cors",credentials:"omit",cache:"no-store",body:chunk,signal:controller.signal});}
-     finally{window.clearTimeout(timeout);}
-     if(!response.ok){const detail=await response.text().catch(()=>"");throw new Error("Cloudflare R2 returned HTTP "+response.status+(detail?": "+detail.slice(0,240):""));}
-     let etag=response.headers.get("ETag")||response.headers.get("etag")||"";
-     if(!etag){const check=await call({action:"list-parts",key:session.key,uploadId:session.uploadId});const found=(check.parts||[]).find((p:any)=>Number(p.PartNumber)===partNumber);etag=String(found?.ETag||"");}
+     const etag=await relayPart(session.key,session.uploadId,partNumber,chunk);
      if(!etag)throw new Error("The uploaded part could not be verified by Cloudflare. It will be checked again before retrying.");
      completed.set(partNumber,etag);
      lastError=null;
