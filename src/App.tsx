@@ -12,36 +12,55 @@ const videoAssetMime=(file:File)=>file.type.startsWith("video/")?file.type:({mp4
 async function compressVideoForFreePlan(file:File,onProgress:(percent:number)=>void):Promise<File>{
  const targetBytes=47*1024*1024;
  if(file.size<=49*1024*1024)return file;
- if(typeof MediaRecorder==="undefined")throw new Error("This browser cannot compress video automatically. Please use a recent version of Chrome on Android or desktop.");
- const video=document.createElement("video");video.muted=false;video.playsInline=true;video.preload="auto";
+ if(typeof MediaRecorder==="undefined")throw new Error("Automatic video compression is not supported by this browser. Please use the latest Chrome.");
+ const video=document.createElement("video");
+ video.muted=false;video.playsInline=true;video.preload="auto";
+ video.style.cssText="position:fixed;left:-10000px;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+ document.body.appendChild(video);
  const sourceUrl=URL.createObjectURL(file);
- const cleanup=()=>{video.pause();video.removeAttribute("src");video.load();URL.revokeObjectURL(sourceUrl);};
+ let recorder:MediaRecorder|null=null;
+ let outputTracks:MediaStreamTrack[]=[];
+ let watchdog=0;
+ const cleanup=()=>{if(watchdog)window.clearInterval(watchdog);try{if(recorder&&recorder.state!=="inactive")recorder.stop();}catch{}outputTracks.forEach(track=>track.stop());video.pause();video.removeAttribute("src");video.load();video.remove();URL.revokeObjectURL(sourceUrl);};
  try{
-  const metadataReady=new Promise<void>((resolve,reject)=>{video.onloadedmetadata=()=>resolve();video.onerror=()=>reject(new Error("This video format could not be opened for compression. Try MP4 (H.264)."));});video.src=sourceUrl;await metadataReady;
-  const duration=video.duration;if(!Number.isFinite(duration)||duration<=0)throw new Error("The video duration could not be read.");
+  await new Promise<void>((resolve,reject)=>{video.onloadedmetadata=()=>resolve();video.onerror=()=>reject(new Error("This video format cannot be read on this device. Try an MP4 video."));video.src=sourceUrl;video.load();});
+  const duration=video.duration;
+  if(!Number.isFinite(duration)||duration<=0)throw new Error("The video duration could not be read.");
   const sourceStream=(video as any).captureStream?.()||(video as any).mozCaptureStream?.();
-  if(!sourceStream)throw new Error("This browser does not support capturing video audio for compression. Please use Chrome.");
+  if(!sourceStream)throw new Error("This browser cannot capture the video's audio for compression. Update Chrome and try again.");
   const width=video.videoWidth||1280,height=video.videoHeight||720,scale=Math.min(1,1280/width);
   const canvas=document.createElement("canvas");canvas.width=Math.max(2,Math.floor(width*scale/2)*2);canvas.height=Math.max(2,Math.floor(height*scale/2)*2);
-  const context=canvas.getContext("2d");if(!context)throw new Error("Could not start the video compressor.");
-  const canvasStream=canvas.captureStream(24);const tracks=[...canvasStream.getVideoTracks(),...sourceStream.getAudioTracks()];
-  if(!tracks.length)throw new Error("No audio or video tracks were found in this file.");
-  const outputStream=new MediaStream(tracks);
-  const audioBitrate=96000,videoBitrate=Math.max(180000,Math.min(2200000,Math.floor((targetBytes*8/duration)*0.88)-audioBitrate));
+  const context=canvas.getContext("2d");if(!context)throw new Error("The video compressor could not start.");
+  const canvasStream=canvas.captureStream(24);
+  outputTracks=[...canvasStream.getTracks(),...sourceStream.getAudioTracks()];
+  if(!canvasStream.getVideoTracks().length)throw new Error("The browser could not create a compressed video track.");
+  const outputStream=new MediaStream(outputTracks);
+  const audioBitrate=96000,videoBitrate=Math.max(180000,Math.min(1800000,Math.floor((targetBytes*8/duration)*0.86)-audioBitrate));
   const mimeType=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")?"video/webm;codecs=vp8,opus":MediaRecorder.isTypeSupported("video/webm")?"video/webm":"";
-  if(!mimeType)throw new Error("This browser does not support WebM video compression. Update Chrome and try again.");
-  const recorder=new MediaRecorder(outputStream,{mimeType,videoBitsPerSecond:videoBitrate,audioBitsPerSecond:audioBitrate});
+  if(!mimeType)throw new Error("WebM compression is not supported by this browser. Update Chrome and try again.");
+  recorder=new MediaRecorder(outputStream,{mimeType,videoBitsPerSecond:videoBitrate,audioBitsPerSecond:audioBitrate});
   const chunks:BlobPart[]=[];
-  const result=new Promise<Blob>((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onerror=()=>reject(new Error("Video compression failed. Try a shorter video or a smaller source file."));recorder.onstop=()=>resolve(new Blob(chunks,{type:mimeType}));});
-  let drawing=true;const draw=()=>{if(!drawing)return;try{context.drawImage(video,0,0,canvas.width,canvas.height);}catch{}onProgress(Math.min(99,Math.round((video.currentTime/duration)*100)));if(!video.ended)requestAnimationFrame(draw);};
-  const playbackFinished=new Promise<void>((resolve,reject)=>{video.onended=()=>resolve();video.onerror=()=>reject(new Error("The video stopped before compression finished."));});
-  await video.play();recorder.start(1000);draw();
+  const result=new Promise<Blob>((resolve,reject)=>{recorder!.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder!.onerror=()=>reject(new Error("The browser stopped encoding this video. Try again in the latest Chrome browser."));recorder!.onstop=()=>resolve(new Blob(chunks,{type:mimeType}));});
+  let drawing=true;
+  const draw=()=>{if(!drawing)return;try{if(video.readyState>=2)context.drawImage(video,0,0,canvas.width,canvas.height);}catch{}onProgress(Math.min(99,Math.floor(video.currentTime/duration*100)));if(!video.ended)requestAnimationFrame(draw);};
+  let lastTime=0,lastAdvanceAt=Date.now();
+  const playbackFinished=new Promise<void>((resolve,reject)=>{
+   video.onended=()=>resolve();
+   video.onerror=()=>reject(new Error("The source video could not finish playing during compression."));
+   watchdog=window.setInterval(()=>{if(video.currentTime>lastTime+0.15){lastTime=video.currentTime;lastAdvanceAt=Date.now();}else if(Date.now()-lastAdvanceAt>20000){reject(new Error("Video compression paused because this phone stopped playing the source video. Keep this page open in Chrome, prevent the screen from sleeping, and try again."));}},2000);
+  });
+  recorder.start(1000);
+  try{await video.play();}catch{throw new Error("Your browser blocked video processing. Open the academy in Chrome and start the upload again.");}
+  draw();
   await playbackFinished;
-  drawing=false;if(recorder.state!=="inactive")recorder.stop();
+  drawing=false;
+  if(watchdog)window.clearInterval(watchdog);
+  if(recorder.state!=="inactive")recorder.stop();
   const blob=await result;
-  if(blob.size>49*1024*1024)throw new Error("The compressed video is still over 49 MB. Try a shorter video or reduce its resolution before uploading.");
+  if(!blob.size)throw new Error("Compression produced an empty video. Please try again in Chrome.");
+  if(blob.size>49*1024*1024)throw new Error("The compressed video is still larger than the Free Plan 50 MB limit. This video needs a lower-resolution source.");
   onProgress(100);
-  return new File([blob],file.name.replace(/\.[^.]+$/,"")+".webm",{type:"video/webm",lastModified:Date.now()});
+  return new File([blob],file.name.replace(/\\.[^.]+$/,"")+".webm",{type:"video/webm",lastModified:Date.now()});
  }finally{cleanup();}
 }
 
