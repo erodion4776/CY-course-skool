@@ -5,3 +5,4 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ALLOWED_ORIGINS = "https://cyskool.netlify.app,http://localhost:5173"
+SUPABASE_URL = "https://uhenwbdgzozxjvreivkw.supabase.co"
