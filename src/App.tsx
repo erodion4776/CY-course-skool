@@ -3,6 +3,7 @@ import {Link,Route,Routes,useNavigate,useParams,useSearchParams} from "react-rou
 import {ArrowRight,BookOpen,GraduationCap,LockKeyhole,Sparkles,Menu,Plus,PlayCircle,CheckCircle2,Clock3,Users,CreditCard,Settings,Trash2,Eye,EyeOff,ShieldCheck,ShoppingBag,Scale,Video,MessageCircle,Upload,ExternalLink} from "lucide-react";
 import {supabase,supabaseUrl,supabaseAnonKey} from "./lib/supabase";
 import * as tus from "tus-js-client";
+import {ALL_FORMATS,BlobSource,Conversion,Input,Mp4OutputFormat,Output,Quality,StreamTarget} from "mediabunny";
 type Course={id:string;title:string;slug:string;subtitle:string;description:string;category:string;level:string;duration:string;language:string;price:number;currency:string;cover_url:string;intro_video_url?:string;intro_video_aspect_ratio?:string;learning_objectives?:string;payment_link_url:string;stripe_payment_link_id:string;is_free:boolean;is_published:boolean;featured:boolean};
 type Profile={id:string;full_name:string;role:"student"|"admin"};
 const callR2VideoService=async(body:any)=>{
@@ -83,12 +84,86 @@ async function compressVideoForFreePlan(file:File,onProgress:(percent:number)=>v
 
 
 /**
- * Browser-local R2 video preparation.
- * Uses MediaRecorder with an OPFS-backed output file so multi-hour encodes do
- * not accumulate every encoded chunk in JavaScript memory. The cached result
- * is deliberately retained after an interrupted R2 upload for safe resuming.
+ * Hardware-first browser video conversion using Mediabunny/WebCodecs.
+ * Output is streamed into OPFS (not held as a multi-GB JS ArrayBuffer).
+ * The MP4 cache survives interrupted R2 uploads so the same source can resume.
  */
-async function compressVideoForR2(file:File,cacheName:string,onProgress:(percent:number)=>void):Promise<File>{
+async function compressVideoForR2WebCodecs(file:File,cacheName:string,onProgress:(percent:number)=>void):Promise<File>{
+ const storage=navigator.storage as any;
+ if(typeof storage?.getDirectory!=="function")throw new Error("This browser does not provide on-device storage for large video preparation.");
+ const root=await storage.getDirectory();
+ const cacheHandle=await root.getFileHandle(cacheName,{create:true});
+ const cached=await cacheHandle.getFile();
+ if(cached.size>0){onProgress(100);return new File([cached],file.name.replace(/\.[^.]+$/,"")+".mp4",{type:"video/mp4",lastModified:file.lastModified});}
+ const input=new Input({source:new BlobSource(file),formats:ALL_FORMATS});
+ const duration=await input.computeDuration();
+ if(!Number.isFinite(duration)||duration<=0)throw new Error("The video duration could not be read for conversion.");
+ const videoTrack=await input.getPrimaryVideoTrack();
+ if(!videoTrack)throw new Error("No supported video track was found in this file.");
+ const sourceWidth=await videoTrack.getDisplayWidth();
+ const sourceHeight=await videoTrack.getDisplayHeight();
+ const scale=Math.min(1,1920/sourceWidth,1080/sourceHeight);
+ const width=Math.max(2,Math.floor(sourceWidth*scale/2)*2);
+ const height=Math.max(2,Math.floor(sourceHeight*scale/2)*2);
+ const targetBitrate=Math.max(550_000,Math.min(3_000_000,Math.round(width*height*1.2)));
+ const estimateBytes=Math.ceil(duration*(targetBitrate+128_000)/8*1.35);
+ const estimate=await storage.estimate?.();
+ if(estimate?.quota&&estimate?.usage&&estimate.quota-estimate.usage<estimateBytes+file.size*0.03){
+  throw new Error("There is not enough free device storage for a safe video conversion. Free storage or use a computer with more available space.");
+ }
+ let fileWriter:any=null;
+ let output:any=null;
+ try{
+  fileWriter=await cacheHandle.createWritable({keepExistingData:false});
+  const writable=new WritableStream({
+   write:(chunk:any)=>fileWriter.write({type:"write",position:chunk.position,data:chunk.data}),
+   close:()=>fileWriter.close(),
+   abort:(reason:any)=>fileWriter.abort(reason)
+  });
+  output=new Output({format:new Mp4OutputFormat(),target:new StreamTarget(writable,{chunked:true,chunkSize:4*1024*1024})});
+  const conversion=await Conversion.init({
+   input,
+   output,
+   video:{
+    codec:"avc",
+    width,
+    height,
+    fit:"contain",
+    quality:new Quality({bitrate:targetBitrate}),
+    hardwareAcceleration:"prefer-hardware",
+    forceTranscode:true
+   },
+   audio:{
+    codec:"aac",
+    quality:new Quality({bitrate:128_000}),
+    forceTranscode:true
+   }
+  });
+  if(!conversion.isValid)throw new Error("This video contains tracks that this browser cannot convert safely.");
+  conversion.onProgress=(progress:number)=>onProgress(Math.max(0,Math.min(99,Math.floor(progress*100))));
+  await conversion.execute();
+  const converted=await cacheHandle.getFile();
+  if(!converted.size)throw new Error("The WebCodecs converter produced an empty MP4 file.");
+  onProgress(100);
+  // Never upload a larger re-encode when the original is already more efficient.
+  if(converted.size>=file.size){
+   try{await root.removeEntry(cacheName);}catch{}
+   return file;
+  }
+  return new File([converted],file.name.replace(/\.[^.]+$/,"")+".mp4",{type:"video/mp4",lastModified:file.lastModified});
+ }catch(error){
+  try{await output?.cancel?.();}catch{}
+  try{await fileWriter?.abort?.(error);}catch{}
+  try{await root.removeEntry(cacheName);}catch{}
+  throw error;
+ }
+}
+
+/**
+ * Compatibility fallback for browsers without a usable WebCodecs pipeline.
+ * Keeps the previous MediaRecorder/OPFS approach available.
+ */
+async function compressVideoForR2MediaRecorder(file:File,cacheName:string,onProgress:(percent:number)=>void):Promise<File>{
  const storage=navigator.storage as any;
  if(typeof storage?.getDirectory!=="function")throw new Error("This browser does not provide safe on-device video storage for large compression jobs. Please use the latest Chrome on your computer.");
  const root=await storage.getDirectory();
@@ -96,7 +171,7 @@ async function compressVideoForR2(file:File,cacheName:string,onProgress:(percent
  try{
   const cached=await cacheHandle.getFile();
   if(cached.size>0){onProgress(100);return new File([cached],file.name.replace(/\.[^.]+$/,"")+".webm",{type:"video/webm",lastModified:file.lastModified});}
- }catch{/* Empty or newly created cache file; encode below. */}
+ }catch{/* Empty cache; encode below. */}
  const video=document.createElement("video");
  video.muted=false;video.playsInline=true;video.preload="auto";
  video.style.cssText="position:fixed;left:-10000px;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
@@ -116,7 +191,7 @@ async function compressVideoForR2(file:File,cacheName:string,onProgress:(percent
   if(!Number.isFinite(duration)||duration<=0)throw new Error("The video duration could not be read.");
   const estimateBytes=Math.ceil(duration*2_128_000/8*1.2);
   const estimate=await storage.estimate?.();
-  if(estimate?.quota&&estimate?.usage&&estimate.quota-estimate.usage<estimateBytes+file.size*0.05)throw new Error("There is not enough free device storage to safely compress this video. Free some phone/computer storage or use a computer with more available space.");
+  if(estimate?.quota&&estimate?.usage&&estimate.quota-estimate.usage<estimateBytes+file.size*0.05)throw new Error("There is not enough free device storage to safely compress this video. Free some device storage or use a computer with more available space.");
   const sourceStream=(video as any).captureStream?.()||(video as any).mozCaptureStream?.();
   if(!sourceStream)throw new Error("This browser cannot capture the source video for compression. Please use the latest Chrome.");
   const sourceWidth=video.videoWidth||1280,sourceHeight=video.videoHeight||720;
@@ -152,15 +227,25 @@ async function compressVideoForR2(file:File,cacheName:string,onProgress:(percent
   if(watchdog)window.clearInterval(watchdog);
   if(recorder.state!=="inactive")recorder.stop();
   await encoded;
-  const output=await cacheHandle.getFile();
-  if(!output.size)throw new Error("Compression produced an empty file. The original video has not been changed.");
+  const result=await cacheHandle.getFile();
+  if(!result.size)throw new Error("Compression produced an empty file. The original video has not been changed.");
   onProgress(100);
-  return new File([output],file.name.replace(/\.[^.]+$/,"")+".webm",{type:"video/webm",lastModified:file.lastModified});
+  return new File([result],file.name.replace(/\.[^.]+$/,"")+".webm",{type:"video/webm",lastModified:file.lastModified});
  }catch(error){
   try{await writable?.abort?.();}catch{}
   try{await root.removeEntry(cacheName);}catch{}
   throw error;
  }finally{cleanup();}
+}
+
+/** Try hardware-preferred WebCodecs first; retain MediaRecorder as fallback. */
+async function compressVideoForR2(file:File,cacheName:string,onProgress:(percent:number)=>void):Promise<File>{
+ const webCodecsAvailable=typeof VideoEncoder!=="undefined"&&typeof VideoDecoder!=="undefined";
+ if(webCodecsAvailable){
+  try{return await compressVideoForR2WebCodecs(file,cacheName+"-webcodecs-v2",onProgress);}
+  catch(error){console.warn("WebCodecs video conversion unavailable; using MediaRecorder fallback.",error);onProgress(0);}
+ }
+ return compressVideoForR2MediaRecorder(file,cacheName+"-mediarecorder-v1",onProgress);
 }
 
 function useAuth(){const[user,setUser]=useState<any>(null),[profile,setProfile]=useState<Profile|null>(null),[loading,setLoading]=useState(true);useEffect(()=>{const client=supabase;if(!client){setLoading(false);return;}let alive=true;client.auth.getSession().then(async({data})=>{if(!alive)return;setUser(data.session?.user??null);if(data.session?.user){const{data:p}=await client.from("profiles").select("*").eq("id",data.session.user.id).maybeSingle();if(alive)setProfile(p);}setLoading(false);});const{data:{subscription}}=client.auth.onAuthStateChange((_e,s)=>{setUser(s?.user??null);if(!s?.user)setProfile(null);else setTimeout(async()=>{const{data:p}=await client.from("profiles").select("*").eq("id",s.user.id).maybeSingle();if(alive)setProfile(p);},0);});return()=>{alive=false;subscription.unsubscribe();};},[]);return{user,profile,loading};}
@@ -307,11 +392,11 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
  if(file.size>5*1024*1024*1024)throw new Error("This video is larger than the 5 GB upload limit.");
  const sourceFile=file;
  const sourceFingerprint=[courseId,sourceFile.name,sourceFile.size,sourceFile.lastModified].join(":");
- const resumeKey="cyaz-r2-upload:"+sourceFingerprint+(sourceFile.size>100*1024*1024?":local-compressed-v1":"");
+ const resumeKey="cyaz-r2-upload:"+sourceFingerprint+(sourceFile.size>100*1024*1024?":webcodecs-v2":"");
  const compressionCacheName="cyaz-video-"+sourceFingerprint.split("").reduce((h,c)=>((h<<5)-h+c.charCodeAt(0))|0,5381).toString(36).replace("-","n");
  if(sourceFile.size>100*1024*1024){
-  setNotice("Preparing video locally before upload. Keep this page open; the original file will not be changed.");
-  file=await compressVideoForR2(sourceFile,compressionCacheName,p=>{setUploadProgress(p);setNotice("Compressing video on this device: "+p+"%. Keep Chrome open and the screen awake.");});
+  setNotice("Preparing video with hardware-accelerated browser conversion where supported. Keep this page open; the original file will not be changed.");
+  file=await compressVideoForR2(sourceFile,compressionCacheName,p=>{setUploadProgress(p);setNotice("Preparing video on this device: "+p+"%. Keep Chrome open and the screen awake.");});
   setNotice("On-device compression complete ("+(file.size/1024/1024).toFixed(1)+" MB). Starting secure Cloudflare upload…");
  }
  const contentType=videoAssetMime(file);
