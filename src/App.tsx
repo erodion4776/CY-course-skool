@@ -408,7 +408,6 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
    setNotice("This device could not decode the video for compression. Uploading the original file directly to Cloudflare instead…");
   }
  }
- }
  const contentType=videoAssetMime(file);
  const defaultPartSize=8*1024*1024;
  const call=callR2VideoService;
