@@ -319,7 +319,9 @@ function Home(){
   return()=>observer.disconnect();
  },[]);
 
- const uniqueCourses=Array.from(new Map(courses.map(course=>[(course.slug||String(course.id)).trim().toLowerCase(),course])).values());
+ const uniqueCourseMap=new Map<string,Course>();
+ courses.forEach(course=>{const key=(course.slug||String(course.id)).trim().toLowerCase(),existing=uniqueCourseMap.get(key);if(!existing||(!existing.featured&&course.featured))uniqueCourseMap.set(key,course);});
+ const uniqueCourses=Array.from(uniqueCourseMap.values());
  const featuredCourses=uniqueCourses.filter(course=>course.featured);
  const displayedCourses=featuredCourses.length?featuredCourses:uniqueCourses;
  const categories=[{title:"Greeting Cards",copy:"Personalized and animated greetings for every occasion.",number:"01"},{title:"Invitations",copy:"Wedding, birthday and event invitation designs.",number:"02"},{title:"Motivational Reels",copy:"Inspirational short-form video content.",number:"03"},{title:"Christian & Biblical",copy:"Faith-based creative designs and video assets.",number:"04"},{title:"Church Programme Ads",copy:"Flyers and promotional designs for church events.",number:"05"},{title:"Business Ad Packs",copy:"Promotional creatives for brands and businesses.",number:"06"},{title:"Seasonal Greetings",copy:"Festive and seasonal digital designs.",number:"07"},{title:"Cinematic Videos",copy:"Short cinematic clips and storytelling assets.",number:"08"},{title:"Personalized Gifts",copy:"Digital gifts customized for your recipients.",number:"09"},{title:"AI Prompts & Templates",copy:"Prompts, templates and character packs.",number:"10"}];
