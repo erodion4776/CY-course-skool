@@ -6,3 +6,5 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 ALLOWED_ORIGINS = "https://cyskool.netlify.app,http://localhost:5173"
 SUPABASE_URL = "https://uhenwbdgzozxjvreivkw.supabase.co"
+R2_ACCOUNT_ID = "f5736b1037069a115976029c75d0f0e8"
+R2_BUCKET_NAME = "cyazor-course-videos"
