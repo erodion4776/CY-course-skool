@@ -48,7 +48,7 @@ function getVideoEmbed(url:string){
   }
   if(host==="vimeo.com"||host==="player.vimeo.com"){
    const parts=parsed.pathname.split("/").filter(Boolean);
-   const match=parsed.pathname.match(/(?:video\\/)?(\\d+)/);
+   const match=parsed.pathname.match(/(?:video\/)?(\d+)/);
    if(match){
     const hash=parsed.searchParams.get("h")||(parts.length>1&&/^[a-zA-Z0-9]+$/.test(parts[1])?parts[1]:"");
     return {kind:"vimeo",src:"https://player.vimeo.com/video/"+match[1]+(hash?"?h="+encodeURIComponent(hash):"")};
