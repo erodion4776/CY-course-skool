@@ -1711,3 +1711,47 @@ p,li{font-size:max(14px,1em)}
 .error-page-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
 .error-page-actions .primary-btn,.error-page-actions .outline-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;text-decoration:none}
 @media(max-width:560px){.error-page-actions{display:grid;width:100%}.error-page-actions>*{width:100%;text-align:center}}
+
+
+/* Skool-inspired student classroom */
+.classroom-page{max-width:1240px;margin:0 auto;padding-top:52px;color:#172033}
+.classroom-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:24px 0 34px;border-bottom:1px solid #e7eaf0}
+.classroom-welcome .section-kicker,.classroom-library-footer .section-kicker{color:#8b6b2d}
+.classroom-welcome h1{font:650 clamp(32px,4.5vw,48px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-1.8px;color:#172033;margin:12px 0 8px}
+.classroom-welcome p,.classroom-library-footer p{color:#667085;font-size:14px;line-height:1.65;margin:0}
+.classroom-welcome-actions{display:flex;gap:10px;flex-wrap:wrap}
+.classroom-page .outline-btn{color:#344054;background:#fff;border:1px solid #dfe3ea;border-radius:8px;font-size:12px;font-weight:600}
+.classroom-page .outline-btn:hover{color:#8b6b2d;border-color:#c6a45d}
+.classroom-toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 0 8px}
+.classroom-tabs{display:flex;align-items:center;gap:8px}
+.classroom-tabs button{display:flex;align-items:center;gap:8px;border:0;border-radius:8px;padding:10px 14px;background:transparent;color:#667085;font-size:13px;font-weight:600;cursor:pointer}
+.classroom-tabs button.active{background:#f3f0e9;color:#60491e}
+.classroom-tabs button span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:20px;background:#fff;color:#667085;font-size:11px}
+.classroom-search{display:flex;align-items:center;gap:9px;width:min(100%,290px);padding:0 12px;border:1px solid #e1e5ec;border-radius:8px;background:#fff;color:#667085}
+.classroom-search>span{font-size:23px;line-height:1}
+.classroom-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#172033;padding:12px 0;font:inherit;font-size:13px}
+.classroom-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px 0 50px}
+.classroom-course-card{min-width:0;overflow:hidden;border:1px solid #e5e8ee;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(16,24,40,.035);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.classroom-course-card:hover{transform:translateY(-3px);border-color:#d5c49e;box-shadow:0 12px 26px rgba(16,24,40,.08)}
+.classroom-course-link{display:block;height:100%;color:inherit}
+.classroom-course-cover{height:180px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px;background-color:#e9e5dc;background-image:linear-gradient(135deg,#e9e5dc,#d6dce5);background-size:cover;background-position:center}
+.classroom-course-category,.classroom-enrolled{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border-radius:6px;background:rgba(255,255,255,.94);color:#344054;font-size:10px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+.classroom-enrolled{color:#35634a}
+.classroom-course-info{padding:17px 18px 19px}
+.classroom-course-meta{display:flex;justify-content:space-between;gap:8px;color:#7b8494;font-size:11px}
+.classroom-course-info h2{margin:12px 0 7px;color:#172033;font:650 19px/1.3 'Space Grotesk',sans-serif;letter-spacing:-.35px}
+.classroom-course-info p{min-height:42px;margin:0;color:#667085;font-size:12px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.classroom-course-action{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding-top:13px;border-top:1px solid #edf0f3;color:#80602b;font-size:12px;font-weight:700}
+.classroom-empty,.classroom-loading{margin:22px 0 44px;padding:52px 20px;text-align:center;border:1px dashed #d7dce4;border-radius:12px;background:#fff}
+.classroom-empty h2{margin:12px 0 6px;color:#172033;font:650 21px 'Space Grotesk'}
+.classroom-empty p{max-width:430px;margin:0 auto 18px;color:#667085;font-size:13px;line-height:1.7}
+.classroom-empty .primary-btn{display:inline-flex;align-items:center;gap:8px}
+.classroom-loading{color:#667085;font-size:14px}
+.classroom-library-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:28px 0 16px;border-top:1px solid #e7eaf0}
+.classroom-library-footer h2{margin:8px 0 5px;color:#172033;font:650 23px 'Space Grotesk'}
+.classroom-products-empty{padding:18px 20px;margin-bottom:50px;border:1px solid #e7eaf0;border-radius:9px;background:#fff;color:#667085;font-size:12px}
+.classroom-page .purchased-list{margin-bottom:50px}
+.classroom-page .purchased-list article{background:#fff;border-color:#e7eaf0;color:#344054}
+.classroom-page .purchased-list article small{color:#667085}
+@media(max-width:900px){.classroom-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.classroom-page{padding-top:26px}.classroom-welcome{align-items:flex-start;flex-direction:column;padding:14px 0 24px}.classroom-welcome-actions{width:100%}.classroom-welcome-actions .outline-btn{flex:1}.classroom-toolbar{align-items:stretch;flex-direction:column}.classroom-search{width:100%;box-sizing:border-box}.classroom-course-grid{grid-template-columns:1fr;gap:14px;padding-top:14px}.classroom-course-cover{height:190px}.classroom-library-footer{align-items:flex-start;flex-direction:column}.classroom-library-footer .outline-btn{align-self:flex-start}}
