@@ -1675,3 +1675,10 @@ p,li{font-size:max(14px,1em)}
  .portal-page .course-grid{grid-template-columns:minmax(0,1fr)}
  .portal-page .continue-btn{white-space:nowrap;justify-content:center}
 }
+
+.lesson-content{display:flex;flex-direction:column;min-width:0}
+.lesson-content>.active-lesson{order:1;min-width:0}
+.lesson-content>.classroom-welcome{order:2}
+.lesson-content>.classroom-prompts{order:3}
+.lesson-content>.notice{order:0}
+@media(max-width:760px){.lesson-content>.active-lesson h1{font-size:clamp(1.5rem,7vw,2.3rem)}}
