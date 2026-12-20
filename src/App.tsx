@@ -7,7 +7,9 @@ import {ALL_FORMATS,BlobSource,Conversion,Input,Mp4OutputFormat,Output,Quality,S
 type Course={id:string;title:string;slug:string;subtitle:string;description:string;category:string;level:string;duration:string;language:string;price:number;currency:string;cover_url:string;intro_video_url?:string;intro_video_aspect_ratio?:string;learning_objectives?:string;payment_link_url:string;stripe_payment_link_id:string;is_free:boolean;is_published:boolean;featured:boolean};
 type Profile={id:string;full_name:string;role:"student"|"admin"};
 const callR2VideoService=async(body:any)=>{
- const workerUrl=(import.meta as any).env?.VITE_R2_UPLOAD_WORKER_URL as string|undefined;
+ const configuredWorkerUrl=(import.meta as any).env?.VITE_R2_UPLOAD_WORKER_URL as string|undefined;
+ // Use the deployed Cloudflare Worker by default. A Netlify environment variable can override it.
+ const workerUrl=(configuredWorkerUrl||"https://cy-course-skool.maelizaenterprises.workers.dev/").trim();
  if(workerUrl){
   const{data:{session},error:sessionError}=await supabase.auth.getSession();
   if(sessionError)throw sessionError;
