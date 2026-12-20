@@ -307,7 +307,7 @@ function Admin(){const[courses,setCourses]=useState<Course[]>([]),[students,setS
  if(file.size>5*1024*1024*1024)throw new Error("This video is larger than the 5 GB upload limit.");
  const sourceFile=file;
  const sourceFingerprint=[courseId,sourceFile.name,sourceFile.size,sourceFile.lastModified].join(":");
- const resumeKey="cyaz-r2-upload:"+sourceFingerprint;
+ const resumeKey="cyaz-r2-upload:"+sourceFingerprint+(sourceFile.size>100*1024*1024?":local-compressed-v1":"");
  const compressionCacheName="cyaz-video-"+sourceFingerprint.split("").reduce((h,c)=>((h<<5)-h+c.charCodeAt(0))|0,5381).toString(36).replace("-","n");
  if(sourceFile.size>100*1024*1024){
   setNotice("Preparing video locally before upload. Keep this page open; the original file will not be changed.");
