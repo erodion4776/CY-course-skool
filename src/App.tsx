@@ -41,7 +41,8 @@ function getVideoEmbed(url:string){
     const query=new URLSearchParams();
     if(list)query.set("list",list);
     if(startSeconds>0)query.set("start",String(startSeconds));
-    return {kind:"youtube",src:"https://www.youtube-nocookie.com/embed/"+id+(query.size?"?"+query.toString():"")};
+    const queryString=query.toString();
+    return {kind:"youtube",src:"https://www.youtube-nocookie.com/embed/"+id+(queryString?"?"+queryString:"")};
    }
    if(list)return {kind:"youtube",src:"https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(list)};
   }
