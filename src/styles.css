@@ -1648,3 +1648,30 @@ body { margin: 0; color: #f7f8fb; }
 @media(max-width:560px){.creator-page{padding:22px 14px}.creator-form-grid{grid-template-columns:1fr}.creator-actions{display:grid}.creator-actions button{width:100%;justify-content:center}.portal-heading-actions{width:100%}.portal-heading-actions a{flex:1;justify-content:center}}
 
 .academy-membership{padding:clamp(3rem,7vw,6rem) clamp(1.25rem,6vw,6rem);background:linear-gradient(135deg,#15151c,#20202b);border-top:1px solid rgba(220,184,111,.25);border-bottom:1px solid rgba(220,184,111,.25);text-align:center}.academy-membership>h2{font-size:clamp(2rem,4vw,3.4rem);margin:.6rem 0}.academy-membership>h2 em{color:#d9b978}.academy-membership>p{max-width:720px;margin:0 auto 2rem;color:#c8c6c1;line-height:1.8}.membership-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,320px));justify-content:center;gap:1rem;margin:2rem auto}.membership-prices>div{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:2rem 1.5rem;border:1px solid rgba(220,184,111,.35);border-radius:18px;background:rgba(255,255,255,.035)}.membership-prices small{letter-spacing:.16em;color:#d9b978}.membership-prices strong{font-size:2.2rem;color:#fff}.membership-prices span,.membership-coming{color:#c8c6c1;font-size:.9rem}.membership-prices .academy-button{margin-top:.6rem}.academy-membership>small{color:#aaa}
+
+
+/* December 2026 mobile usability and accessibility fixes */
+.portal-heading .section-heading,
+.portal-page .section-heading{min-width:0}
+.portal-page .dashboard-course-catalogue .section-heading{align-items:flex-start;gap:18px}
+.portal-page .dashboard-course-catalogue .section-heading>div{min-width:0}
+.portal-page .dashboard-course-catalogue .section-heading>a{flex:0 0 auto;white-space:nowrap;max-width:100%}
+.portal-page .portal-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portal-page .portal-stats>div{min-width:0}
+.portal-page .portal-stats strong{overflow-wrap:anywhere}
+body{font-size:16px}
+p,li{font-size:max(14px,1em)}
+.course-intro-preview p,.course-outcomes p,.course-outcomes li{font-size:14px}
+.course-intro-preview small,.course-outcomes small{font-size:13px;color:#c3cedd}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#05070b}
+.video-frame iframe,.video-frame video{display:block;width:100%;height:100%;border:0;object-fit:contain}
+.portal-page .dashboard-course-catalogue .section-heading .outline-btn{white-space:nowrap}
+@media(max-width:650px){
+ .portal-page .dashboard-course-catalogue .section-heading{display:flex;flex-direction:column;align-items:stretch}
+ .portal-page .dashboard-course-catalogue .section-heading>a{align-self:flex-start;white-space:nowrap;flex:0 0 auto}
+ .portal-page .portal-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .portal-page .portal-stats>div{padding:14px;min-width:0}
+ .portal-page .portal-stats strong{font-size:22px}
+ .portal-page .course-grid{grid-template-columns:minmax(0,1fr)}
+ .portal-page .continue-btn{white-space:nowrap;justify-content:center}
+}
