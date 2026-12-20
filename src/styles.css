@@ -1691,3 +1691,14 @@ p,li{font-size:max(14px,1em)}
 .lesson-navigation button:disabled{opacity:.4;cursor:not-allowed}
 .mark-done:disabled{opacity:.7;cursor:default}
 @media(max-width:560px){.lesson-navigation{display:grid;grid-template-columns:1fr 1fr;gap:9px}.lesson-navigation>span{grid-column:1/-1;grid-row:1}.lesson-navigation button{width:100%;justify-content:center;padding:11px 8px;font-size:13px}}
+
+
+/* Authentication recovery and Google sign-in */
+.google-auth-btn{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 8px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#f4f6fa}
+.google-auth-btn strong{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#4285f4;font-size:15px;font-weight:800}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:12px 0 18px;color:#9aa8bb;font-size:12px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:rgba(255,255,255,.13)}
+.auth-forgot{display:flex;justify-content:flex-end;margin:-6px 0 14px;font-size:13px}
+.auth-forgot a{color:#d9b978;text-decoration:none}
+.auth-forgot a:hover{text-decoration:underline}
+.auth-card .notice{overflow-wrap:anywhere}
