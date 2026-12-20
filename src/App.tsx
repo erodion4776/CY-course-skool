@@ -30,20 +30,28 @@ function getVideoEmbed(url:string){
  try{
   const parsed=new URL(url);
   const host=parsed.hostname.toLowerCase().replace(/^www\\./,"").replace(/^m\\./,"");
-  if(host==="youtu.be"){
-   const id=parsed.pathname.split("/").filter(Boolean)[0];
-   if(id)return {kind:"youtube",src:"https://www.youtube-nocookie.com/embed/"+id+(parsed.searchParams.get("list")?"?list="+encodeURIComponent(parsed.searchParams.get("list")!):"")};
-  }
-  if(host==="youtube.com"||host==="youtube-nocookie.com"){
+  const time=parsed.searchParams.get("t")||parsed.searchParams.get("start")||"";
+  const timeMatch=time.match(/^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$/);
+  const startSeconds=timeMatch&&time?Number(timeMatch[1]||0)*3600+Number(timeMatch[2]||0)*60+Number(timeMatch[3]||0):(/^\\d+$/.test(time)?Number(time):0);
+  if(host==="youtu.be"||host==="youtube.com"||host==="youtube-nocookie.com"){
    const parts=parsed.pathname.split("/").filter(Boolean);
-   const id=parsed.searchParams.get("v")||(parts[0]==="shorts"||parts[0]==="embed"||parts[0]==="live"?parts[1]:null);
-   if(id)return {kind:"youtube",src:"https://www.youtube-nocookie.com/embed/"+id+(parsed.searchParams.get("list")?"?list="+encodeURIComponent(parsed.searchParams.get("list")!):"")};
+   const id=host==="youtu.be"?parts[0]:parsed.searchParams.get("v")||(parts[0]==="shorts"||parts[0]==="embed"||parts[0]==="live"?parts[1]:null);
    const list=parsed.searchParams.get("list");
+   if(id){
+    const query=new URLSearchParams();
+    if(list)query.set("list",list);
+    if(startSeconds>0)query.set("start",String(startSeconds));
+    return {kind:"youtube",src:"https://www.youtube-nocookie.com/embed/"+id+(query.size?"?"+query.toString():"")};
+   }
    if(list)return {kind:"youtube",src:"https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(list)};
   }
   if(host==="vimeo.com"||host==="player.vimeo.com"){
+   const parts=parsed.pathname.split("/").filter(Boolean);
    const match=parsed.pathname.match(/(?:video\\/)?(\\d+)/);
-   if(match)return {kind:"vimeo",src:"https://player.vimeo.com/video/"+match[1]+(parsed.searchParams.get("h")?"?h="+encodeURIComponent(parsed.searchParams.get("h")!):"")};
+   if(match){
+    const hash=parsed.searchParams.get("h")||(parts.length>1&&/^[a-zA-Z0-9]+$/.test(parts[1])?parts[1]:"");
+    return {kind:"vimeo",src:"https://player.vimeo.com/video/"+match[1]+(hash?"?h="+encodeURIComponent(hash):"")};
+   }
   }
  }catch{/* Not a supported hosted-video URL; use the native video player. */}
  return {kind:"file",src:url};
