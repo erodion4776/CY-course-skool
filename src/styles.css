@@ -2995,6 +2995,6 @@ p,li{font-size:max(14px,1em)}
 }
 
 /* Profile save confirmation toast */
-.profile-page>.profile-success{position:fixed;top:126px;right:22px;z-index:1400;width:min(360px,calc(100vw - 32px));margin:0;box-shadow:0 18px 45px rgba(0,0,0,.42);animation:profile-toast-in .2s ease-out}
+.profile-page .profile-success{position:fixed;top:126px;right:22px;z-index:1400;width:min(360px,calc(100vw - 32px));margin:0;box-shadow:0 18px 45px rgba(0,0,0,.42);animation:profile-toast-in .2s ease-out}
 @keyframes profile-toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:640px){.profile-page>.profile-success{top:112px;right:12px}}
+@media(max-width:640px){.profile-page .profile-success{top:112px;right:12px}}
