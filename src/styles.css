@@ -1979,3 +1979,117 @@ p,li{font-size:max(14px,1em)}
   }
   .mobile-toggle{min-width:44px;min-height:44px;display:grid;place-items:center}
 }
+
+
+/* Final classroom dashboard contrast and equal-height card pass */
+.classroom-page .classroom-welcome-actions .outline-btn{
+  color:#e2e8f0!important;
+  border:1px solid rgba(148,163,184,.42)!important;
+  background:rgba(30,41,59,.72)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+.classroom-page .classroom-welcome-actions .outline-btn svg{
+  color:#e2e8f0!important;
+  stroke:#e2e8f0!important;
+  opacity:1;
+}
+.classroom-page .classroom-welcome-actions .outline-btn:hover,
+.classroom-page .classroom-welcome-actions .outline-btn:focus-visible{
+  color:#fff!important;
+  border-color:rgba(232,191,117,.75)!important;
+  background:rgba(51,65,85,.9)!important;
+  outline:2px solid rgba(232,191,117,.3);
+  outline-offset:2px;
+}
+.classroom-course-card{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:0;
+}
+.classroom-course-link{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  height:100%;
+  min-height:100%;
+}
+.classroom-course-cover{flex:0 0 auto}
+.classroom-course-info{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:stretch;
+  min-height:0;
+}
+.classroom-course-info h2{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  min-height:2.5em;
+  max-height:2.5em;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.classroom-course-info p{
+  min-height:0;
+  -webkit-line-clamp:2;
+}
+.classroom-course-action{
+  margin-top:auto;
+  padding-top:13px;
+  flex:0 0 auto;
+}
+.classroom-page .classroom-library-footer{
+  padding:22px 18px;
+  margin-top:27px;
+  border:1px solid rgba(148,163,184,.24);
+  border-radius:14px;
+  background:linear-gradient(125deg,#101d34,#172945 70%,#202b46);
+}
+.classroom-page .classroom-library-footer .section-kicker{
+  color:#e8bf75!important;
+}
+.classroom-page .classroom-library-footer h2{
+  color:#fff!important;
+}
+.classroom-page .classroom-library-footer p{
+  color:#cbd5e1!important;
+}
+.classroom-page .classroom-library-footer .outline-btn{
+  color:#e2e8f0!important;
+  border-color:rgba(148,163,184,.48)!important;
+  background:rgba(30,41,59,.62);
+}
+@media(max-width:650px){
+  .classroom-course-grid{
+    grid-auto-rows:1fr;
+    align-items:stretch;
+  }
+  .classroom-course-card,
+  .classroom-course-link{height:100%;min-height:100%}
+  .classroom-course-info{padding:11px 10px 12px}
+  .classroom-course-info h2{
+    min-height:2.5em;
+    max-height:2.5em;
+    font-size:14px;
+    line-height:1.25;
+    -webkit-line-clamp:2;
+  }
+  .classroom-course-info p{
+    min-height:0;
+    max-height:2.8em;
+    -webkit-line-clamp:2;
+  }
+  .classroom-course-action{
+    margin-top:auto;
+    padding-top:10px;
+  }
+  .classroom-page .classroom-library-footer{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+    padding:18px 14px;
+  }
+}
