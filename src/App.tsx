@@ -1,6 +1,6 @@
 import {Component,useEffect,useRef,useState,type ErrorInfo,type FormEvent,type ReactNode} from "react";
 import {Link,Route,Routes,useLocation,useNavigate,useParams,useSearchParams} from "react-router-dom";
-import {ArrowRight,BookOpen,GraduationCap,LockKeyhole,Sparkles,Menu,Plus,PlayCircle,CheckCircle2,Clock3,Users,CreditCard,Settings,Trash2,Eye,EyeOff,ShieldCheck,ShoppingBag,Scale,Video,MessageCircle,Upload,ExternalLink,Heart,Send,Pin,RefreshCw,MoreHorizontal,Share2,Info,Bold,Italic,Link as LinkIcon} from "lucide-react";
+import {ArrowRight,BookOpen,GraduationCap,LockKeyhole,Sparkles,Menu,Plus,PlayCircle,CheckCircle2,Clock3,Users,CreditCard,Settings,Trash2,Eye,EyeOff,ShieldCheck,ShoppingBag,Scale,Video,MessageCircle,Upload,ExternalLink,Heart,Send,RefreshCw,MoreHorizontal,Share2,Info,Bold,Italic,Link as LinkIcon} from "lucide-react";
 import {supabase,supabaseUrl,supabaseAnonKey} from "./lib/supabase";
 import * as tus from "tus-js-client";
 import {ALL_FORMATS,BlobSource,Conversion,Input,Mp4OutputFormat,Output,Quality,StreamTarget} from "mediabunny";
