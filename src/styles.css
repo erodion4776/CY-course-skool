@@ -2830,3 +2830,37 @@ p,li{font-size:max(14px,1em)}
  .classroom-skool .classroom-feed-cover .classroom-cover-mark{width:58px;height:58px;border-radius:18px}
  .classroom-skool .classroom-feed-cover .classroom-cover-mark svg{width:30px;height:30px}
 }
+
+
+/* CY dark-and-gold lesson room to keep the classroom experience consistent */
+.site-shell:has(.learn-page){min-height:100vh;background:#0a0f1d}
+.learn-page{width:min(100%,1120px);margin:0 auto;padding:25px 22px 64px!important;color:#e2e8f0}
+.learn-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding:13px 15px;border:1px solid #263244;border-radius:12px;background:#111827;color:#cbd5e1}
+.learn-top a{color:#fbbf24;text-decoration:none;font-weight:700}
+.learn-top span{color:#cbd5e1;font-size:12px}
+.learn-layout{display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr);align-items:start;gap:20px}
+.lesson-list,.lesson-content>.classroom-welcome,.lesson-content>.classroom-prompts,.active-lesson{border:1px solid #263244;border-radius:14px;background:#111827;color:#cbd5e1}
+.lesson-list{position:sticky;top:135px;max-height:calc(100vh - 160px);overflow:auto;padding:15px}
+.lesson-list h2,.classroom-prompts h2,.active-lesson h1,.classroom-welcome h1{color:#fff}
+.lesson-list button{width:100%;display:flex;align-items:flex-start;gap:10px;padding:11px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:#cbd5e1;text-align:left}
+.lesson-list button:hover,.lesson-list button.selected{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08);color:#fff}
+.lesson-list button>span{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:#263244;color:#fbbf24;font-size:11px}
+.lesson-list button small{display:block;margin-bottom:3px;color:#94a3b8}
+.lesson-content{gap:15px}
+.lesson-content>.classroom-welcome,.lesson-content>.classroom-prompts,.active-lesson{padding:19px}
+.lesson-content .classroom-welcome p,.active-lesson p,.active-lesson article,.classroom-prompts p{color:#cbd5e1}
+.active-lesson .section-kicker,.classroom-welcome .section-kicker,.classroom-prompts .section-kicker{color:#fbbf24}
+.active-lesson .lesson-navigation{border-color:#334155;background:#0f172a}
+.active-lesson .lesson-navigation>span{color:#cbd5e1}
+.active-lesson .primary-btn,.active-lesson .mark-done{border-color:#d97706;background:#d97706;color:#111827;font-weight:800}
+.lesson-content .video-frame{overflow:hidden;border:1px solid #334155;border-radius:12px;background:#020617}
+.classroom-prompts article{margin-top:12px;padding:14px;border:1px solid #263244;border-radius:10px;background:#0f172a}
+.classroom-prompts pre{overflow:auto;padding:12px;border-radius:9px;background:#080d18;color:#e2e8f0;white-space:pre-wrap}
+@media(max-width:760px){
+ .learn-page{padding:18px 13px 48px!important}
+ .learn-layout{grid-template-columns:minmax(0,1fr);gap:13px}
+ .lesson-list{position:static;max-height:280px}
+ .learn-top{align-items:flex-start;flex-wrap:wrap}
+ .learn-top span{max-width:100%}
+ .lesson-content>.classroom-welcome,.lesson-content>.classroom-prompts,.active-lesson{padding:15px}
+}
