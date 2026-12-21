@@ -385,12 +385,13 @@ function CommunityPage({user,profile}:{user:any;profile:Profile|null}){
   const offset=reset?0:posts.length;
   if(reset)setLoading(true);else setLoadingMore(true);
   setError("");
-  const{data,error:loadError}=await supabase.rpc("community_feed_page",{p_limit:PAGE_SIZE,p_offset:offset,p_post_type:filter==="announcements"?"announcement":null});
+  const{data,error:loadError}=await supabase.rpc("community_feed_page",{p_limit:PAGE_SIZE+1,p_offset:offset,p_post_type:filter==="announcements"?"announcement":null});
   if(loadError){setError("The community feed could not be loaded. Please check that the Community database migration has been applied.");}
   else{
    const rows=(data||[]) as any[];
-   setPosts(current=>reset?rows:[...current,...rows]);
-   setHasMore(rows.length===PAGE_SIZE);
+   const pageRows=rows.slice(0,PAGE_SIZE);
+   setPosts(current=>reset?pageRows:[...current,...pageRows]);
+   setHasMore(rows.length>PAGE_SIZE);
   }
   setLoading(false);setLoadingMore(false);
  }
