@@ -2201,3 +2201,92 @@ p,li{font-size:max(14px,1em)}
   .classroom-page .classroom-course-link{height:100%;min-height:100%}
   .classroom-page .classroom-course-action{margin-top:auto;padding-top:10px}
 }
+
+
+/* Community page: aligned feed refresh, composer identity and counter spacing */
+.community-composer-top{
+  align-items:flex-start;
+  gap:13px;
+}
+.community-composer-top .community-avatar{
+  flex:0 0 42px;
+  margin-top:1px;
+}
+.community-composer-heading{
+  min-width:0;
+  padding-top:1px;
+}
+.community-composer-heading strong{line-height:1.35}
+.community-composer-heading small{line-height:1.5}
+.community-composer-footer{
+  gap:16px;
+  margin-top:14px;
+}
+.community-composer-footer>span{
+  flex:0 0 auto;
+  color:#98a2b3;
+  font-size:12px;
+  line-height:1.4;
+  letter-spacing:.01em;
+}
+.community-post-type{
+  flex-wrap:wrap;
+  row-gap:9px;
+  margin:14px 0 0;
+}
+.community-feed-toolbar{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:14px;
+  row-gap:12px;
+}
+.community-feed-heading{min-width:0}
+.community-feed-toolbar .community-filter{
+  grid-column:1 / -1;
+  justify-self:end;
+}
+.community-refresh-inline{
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:36px;
+  padding:7px 11px;
+  border:1px solid #dce2ea;
+  border-radius:9px;
+  background:transparent;
+  color:#647084;
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.community-refresh-inline:hover:not(:disabled){
+  border-color:#b8c2d0;
+  background:#f7f9fc;
+  color:#25334a;
+}
+.community-refresh-inline:disabled{opacity:.55;cursor:wait}
+@media(max-width:560px){
+  .community-feed-toolbar{
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:10px;
+  }
+  .community-feed-toolbar .community-filter{
+    grid-column:1 / -1;
+    justify-self:stretch;
+    width:100%;
+    box-sizing:border-box;
+  }
+  .community-feed-toolbar .community-filter button{min-width:0}
+  .community-composer-footer{
+    align-items:center;
+    gap:12px;
+    margin-top:15px;
+  }
+  .community-composer-footer>span{font-size:11px}
+  .community-post-type{gap:7px;margin-top:15px}
+}
