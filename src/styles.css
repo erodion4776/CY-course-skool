@@ -2313,3 +2313,10 @@ p,li{font-size:max(14px,1em)}
 .community-feed-toolbar .community-refresh-inline{
   align-self:center;
 }
+
+
+/* Community hero headline: crisp white first line on dark background */
+.community-heading h1 .community-heading-first{
+  color:#fff!important;
+  font-weight:700!important;
+}
