@@ -301,18 +301,21 @@ function Header({user,profile}:{user:any;profile:Profile|null}){
  return <header className="topbar"><Link to="/" className="brand"><span className="brand-mark">C</span><span>CYAZOR <b>AI ACADEMY</b></span></Link><button className="mobile-toggle" onClick={()=>setOpen(!open)}><Menu/></button><nav className={open?"nav-open":""}><Link to="/" onClick={()=>setOpen(false)}>Academy</Link><Link to="/store" onClick={()=>setOpen(false)}>Digital store</Link>{user&&<Link to="/community" onClick={()=>setOpen(false)}>Community</Link>}{user?<><Link to="/dashboard" onClick={()=>setOpen(false)}>Classroom</Link><Link to="/profile" onClick={()=>setOpen(false)}>My profile</Link>{profile?.role==="admin"&&<Link to="/admin" onClick={()=>setOpen(false)}>Owner dashboard</Link>}<button className="nav-link" onClick={signOut}>Sign out</button></>:<Link to="/signin">Sign in</Link>}{!user&&<Link className="nav-cta" to="/signup">Join academy <ArrowRight size={15}/></Link>}</nav></header>
 }
 function ReferralTracker({user}:{user:any}){
- useEffect(()=>{const params=new URLSearchParams(location.search),code=params.get("ref");if(!code)return;
+ const route=useLocation();
+ useEffect(()=>{const code=new URLSearchParams(route.search).get("ref")?.trim();if(!code)return;
   const expires=Date.now()+7*24*60*60*1000;
   try{localStorage.setItem("cyaz_referral_attribution",JSON.stringify({code,expires}));}catch{}
   document.cookie="cyaz_ref="+encodeURIComponent(code)+"; Max-Age=604800; Path=/; SameSite=Lax; Secure";
-  let visitor="";try{visitor=localStorage.getItem("cyaz_referral_visitor")||"";if(!visitor){visitor=crypto.randomUUID();localStorage.setItem("cyaz_referral_visitor",visitor);}}catch{visitor=String(Date.now());}
-  void supabase?.rpc("track_referral_click",{p_code:code,p_visitor_key:visitor});
- },[]);
+  let visitor="";
+  try{visitor=localStorage.getItem("cyaz_referral_visitor")||"";}catch{}
+  if(!visitor){visitor=typeof crypto!=="undefined"&&"randomUUID" in crypto?crypto.randomUUID():"cy"+Date.now().toString(36)+Math.random().toString(36).slice(2);try{localStorage.setItem("cyaz_referral_visitor",visitor);}catch{}}
+  if(supabase)void supabase.rpc("track_referral_click",{p_code:code,p_visitor_key:visitor}).then(({error}:any)=>{if(error)console.warn("Referral click tracking failed:",error.message);});
+ },[route.search]);
  useEffect(()=>{if(!user||!supabase)return;let attribution:any=null;try{attribution=JSON.parse(localStorage.getItem("cyaz_referral_attribution")||"null");}catch{}
   const metadataCode=user.user_metadata?.referral_code;
   const code=metadataCode||(attribution&&attribution.expires>Date.now()?attribution.code:null);
-  if(code)void supabase.rpc("claim_referral_signup",{p_code:code});
- },[user?.id]);
+  if(code)void supabase.rpc("claim_referral_signup",{p_code:code}).then(({error}:any)=>{if(error)console.warn("Referral signup attribution failed:",error.message);});
+ },[user?.id,route.search]);
  return null;
 }
 function CourseCard({course}:{course:Course}){return <Link className="course-card" to={"/courses/"+course.slug}><div className="course-art" style={course.cover_url?{backgroundImage:"linear-gradient(180deg,transparent,#0b0c12),url("+course.cover_url+")"}:{}}><span>{course.category||"ACADEMY"}</span><Sparkles/></div><div className="course-card-body"><div className="course-meta"><span>{course.level||"All levels"}</span><span>{course.duration||"Self-paced"}</span></div><h3>{course.title}</h3><p>{course.subtitle||course.description}</p><div className="course-card-foot"><strong>{course.is_free||!Number(course.price)?"Free":money(Number(course.price),course.currency)}</strong><span>Explore course <ArrowRight size={15}/></span></div></div></Link>}
