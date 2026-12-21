@@ -3019,3 +3019,37 @@ p,li{font-size:max(14px,1em)}
 .community-comment-preview-copy{flex:1}
 .community-comment-preview-copy>strong{flex:0 0 auto}
 .community-comment-preview-copy>span{flex:1}
+
+
+/* Public landing page refresh — Skool-inspired structure, CY dark & gold identity */
+.academy-hero{min-height:650px;padding-top:112px;padding-bottom:78px;background:radial-gradient(ellipse at 84% 24%,rgba(245,158,11,.16),transparent 31%),radial-gradient(ellipse at 12% 90%,rgba(59,130,246,.08),transparent 36%),linear-gradient(135deg,#080d18 0%,#0b1424 56%,#101b2d 100%)}
+.academy-hero-inner{max-width:1120px}
+.academy-eyebrow{font-size:11px;letter-spacing:2.2px}
+.academy-hero h1{max-width:900px;font-size:clamp(48px,7.2vw,86px);line-height:1.02;letter-spacing:-2.8px}
+.academy-lead{max-width:700px;font-size:17px;line-height:1.85}
+.academy-hero-actions{gap:12px}
+.academy-button{border-radius:8px;min-height:52px;padding:15px 22px}
+.academy-pillars{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px;margin-top:58px;gap:24px}
+.academy-experience{padding:82px max(5%,calc((100% - 1160px)/2));background:#0a1321;border-top:1px solid rgba(255,255,255,.055);border-bottom:1px solid rgba(255,255,255,.055)}
+.academy-experience .academy-section-head{text-align:center;margin-bottom:34px}
+.academy-experience .academy-section-head>p{max-width:650px;margin:12px auto 0}
+.academy-experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.academy-experience-card{min-width:0;min-height:260px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;border:1px solid rgba(148,163,184,.16);border-radius:13px;background:linear-gradient(145deg,#141f31,#101827);box-shadow:0 14px 36px rgba(0,0,0,.14);transition:transform .2s,border-color .2s,background .2s}
+.academy-experience-card:hover{transform:translateY(-4px);border-color:rgba(245,158,11,.55);background:linear-gradient(145deg,#19283d,#111c2d)}
+.academy-experience-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:rgba(245,158,11,.12);color:#f5b43c;margin-bottom:20px}
+.academy-experience-card>small{font-size:9px;letter-spacing:1.7px;font-weight:800;color:#f5b43c}
+.academy-experience-card h3{font:700 24px/1.15 Georgia,'Times New Roman',serif;color:#fff;margin:10px 0}
+.academy-experience-card p{font-size:13px;line-height:1.75;color:#aebbd0;margin:0 0 20px}
+.academy-experience-card>b{display:flex;align-items:center;gap:8px;margin-top:auto;color:#f5b43c;font-size:12px}
+.academy-courses{scroll-margin-top:24px}
+@media(max-width:760px){
+ .academy-hero{min-height:auto;padding:76px 20px 48px}
+ .academy-hero h1{font-size:clamp(42px,11vw,64px);letter-spacing:-1.8px;margin:24px 0 18px}
+ .academy-lead{font-size:14px;line-height:1.8}
+ .academy-hero-actions{display:grid;grid-template-columns:1fr;max-width:420px}
+ .academy-hero-actions .academy-button{width:100%}
+ .academy-pillars{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:38px;padding-top:22px}
+ .academy-experience{padding:58px 18px}
+ .academy-experience-grid{grid-template-columns:1fr;gap:12px}
+ .academy-experience-card{min-height:220px;padding:22px}
+}
