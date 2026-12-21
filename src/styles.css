@@ -2290,3 +2290,26 @@ p,li{font-size:max(14px,1em)}
   .community-composer-footer>span{font-size:11px}
   .community-post-type{gap:7px;margin-top:15px}
 }
+
+
+/* Community feed heading contrast and toolbar alignment */
+.community-feed-toolbar{
+  align-items:center;
+}
+.community-feed-heading{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  min-height:36px;
+}
+.community-feed-toolbar .community-feed-heading h2{
+  color:#fff!important;
+  font-weight:600;
+}
+.community-feed-toolbar .community-feed-heading span{
+  color:#94a3b8!important;
+}
+.community-feed-toolbar .community-refresh-inline{
+  align-self:center;
+}
