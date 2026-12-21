@@ -385,7 +385,7 @@ function CommunityPage({user,profile}:{user:any;profile:Profile|null}){
   else setPosts(data||[]);
   setLoading(false);
  }
- useEffect(()=>{let alive=true;(async()=>{await loadPosts();})();return()=>{alive=false;};},[]);
+ useEffect(()=>{void loadPosts();},[]);
  async function publish(e:FormEvent){
   e.preventDefault();const body=draft.trim();if(!body||!supabase||busy)return;
   setBusy(true);setError("");const{error:saveError}=await supabase.from("community_posts").insert({author_id:user.id,body,post_type:profile?.role==="admin"?postType:"discussion"});
