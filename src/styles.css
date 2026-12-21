@@ -2634,7 +2634,7 @@ p,li{font-size:max(14px,1em)}
 .community-premium .community-post-author{min-width:0;flex:1}
 .community-post-meta{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:11px}
 .community-post-meta i{font-style:normal;color:#475569}
-.community-role-badge{
+.community-role-badge{white-space:nowrap;
   display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;
   background:rgba(245,158,11,.14);color:#fbbf24!important;
   font-size:10px;font-weight:800;letter-spacing:.02em;
